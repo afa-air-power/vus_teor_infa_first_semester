@@ -32,11 +32,11 @@ int main()
     }
     if (is_polindrom(t))
     {
-        printf("It is a polindrom.\n");
+        printf("It is a palindrome.\n");
     }
     else
     {
-        printf("It is not a polindrom.\n");
+        printf("It is not a palindrome.\n");
     }
     return 0;
 }
