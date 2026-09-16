@@ -5,22 +5,14 @@
 //
 double func(double x)
 {
-    int offset = x;
-    if (offset < 0)
-    {
-        x -= (offset/4)*4;
-    }
-    else
-    {
-        if (offset > 4)
-        {
-            x -= (offset/4)*4 + 4;
-        }
-    }
+
+    if (x >= 4 || x < 0) x-=((int) x/4)*4;
+    if (x < 0) x+=4;
+
+    printf("%lf\n", x);
     if (x < 2)
-    {
         return sqrt((x - 1) * (x - 1));
-    }
+
     if (x < 3)
     {
         return sqrt((x - 3) * (x - 3));
