@@ -1,8 +1,8 @@
 #include <stdio.h>
 
-int main(void)
+int main()
 {
-    printf("Hello, World!\n");
+    printf("Привет мир!\n");
     
     return 0;
 }
