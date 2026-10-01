@@ -1,27 +1,49 @@
 #include <stdio.h>
-//
-// Created by afa on 03.09.2026.
-//
-int main()
+
+int main(void)
 {
     int key;
-    printf("Key for add");
-    scanf("%d",&key);
-    int n;
-    scanf("%d",&n);
-    for (int i=0;i<n;i++)
-    {
-        int x;
-        scanf("%d",&x);
-        int y=x, j=1;
-        while (y!=0)
-        {
-            y/=10;
-            j*=10;
-        }
-        printf("%d\n", x+j*key/10);
-        
+    int x;
+    printf("╔══════════════════════════════════════════════╗\n");
+    printf("║    ПРИБАВЛЕНИЕ ЧИСЛА К ПЕРВОЙ ЦИФРЕ ЧИСЛА    ║\n");
+    printf("╚══════════════════════════════════════════════╝\n\n");
 
+    printf("  ▶ Введите число: ");
+    if (scanf("%d", &x) != 1)
+    {
+        printf("  ⚠ Ошибка: введено не число!\n");
+        return 1;
     }
 
+    printf("  ▶ Что прибавить к первой цифре: ");
+    if (scanf("%d", &key) != 1)
+    {
+        printf("  ⚠ Ошибка: введено не число!\n");
+        return 1;
+    }
+
+    int y = x, weight = 1;
+    while (y >= 10)
+    {
+        y /= 10;
+        weight *= 10;
+    }
+    int first = y;
+    int rest  = x % weight;
+    int new_first = first + key;
+    int result = new_first * weight + rest;
+
+    // ─────────────── Вывод ───────────────
+    printf("\n╔══════════════════════════════════════════════╗\n");
+    printf("║                  РЕЗУЛЬТАТ                   ║\n");
+    printf("╠══════════════════════════════════════════════╣\n");
+    printf("║  Исходное число:        %-20d ║\n", x);
+    printf("║  Первая цифра:          %-20d ║\n", first);
+    printf("║  Прибавляем:            %-20d ║\n", key);
+    printf("║  Новая первая цифра:    %-20d ║\n", new_first);
+    printf("╠══════════════════════════════════════════════╣\n");
+    printf("║  ИТОГ:                  %-20d ║\n", result);
+    printf("╚══════════════════════════════════════════════╝\n");
+
+    return 0;
 }

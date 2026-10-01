@@ -8,12 +8,16 @@ double sum;
 int len;
 double min;
 double control;
-
+double myabs(double x)
+{
+    if (x < 0)return -x;
+    return x;
+}
 void f( double x, double epsilon)
 {
     min = x*x/(2*3*4);
     control = min;
-    while (abs(min)>epsilon )
+    while (myabs(min)>epsilon )
     {
         len++;
         sum+=min;
