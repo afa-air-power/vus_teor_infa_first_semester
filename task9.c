@@ -1,153 +1,220 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <locale.h>
 
-// Define the structure for an element in the inventory
+#define MAX_ITEMS 20
+#define NAME_LEN 20
+
+// Структура элемента склада
 struct element {
-    char name[20];
-    char type[20];
+    char name[NAME_LEN];
+    char type[NAME_LEN];
     int counter;
-    char vendor[20];
+    char vendor[NAME_LEN];
     double price;
 };
 
-// Global array to store elements in the inventory
-struct element mas[20];
+// Глобальный массив склада
+struct element mas[MAX_ITEMS];
 
-// Function to remove an element by its name
-void remove_by_name(char name[20]) {
+// Очистка буфера ввода (на случай некорректного ввода)
+void clear_input() {
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF);
+}
+
+// Вывод заголовка программы
+void print_header() {
+    printf("========================================\n");
+    printf("     Складской учёт товаров\n");
+    printf("========================================\n");
+    printf("Доступно операций:\n");
+    printf("  1. Добавить товар\n");
+    printf("  2. Удалить товар по имени\n");
+    printf("  3. Удалить товар по типу\n");
+    printf("  4. Показать содержимое склада\n");
+    printf("  5. Выход\n");
+    printf("========================================\n");
+}
+
+// Вывод всего склада
+void show_inventory() {
+    printf("\n--- Содержимое склада ---\n");
+    int found = 0;
+    for (int i = 0; i < MAX_ITEMS; i++) {
+        if (mas[i].counter > 0) {
+            printf("  %d) Название: %-15s | Тип: %-15s | Кол-во: %d | Цена: %.2f\n",
+                   ++found, mas[i].name, mas[i].type, mas[i].counter, mas[i].price);
+        }
+    }
+    if (found == 0) {
+        printf("  Склад пуст.\n");
+    }
+    printf("-------------------------\n");
+}
+
+// Удаление элемента по имени
+void remove_by_name(char name[NAME_LEN]) {
     int i;
-    for (i = 0; i < 20 && mas[i].counter > 0; i++) {
+    for (i = 0; i < MAX_ITEMS && mas[i].counter > 0; i++) {
         if (strcmp(mas[i].name, name) == 0) {
             break;
         }
     }
 
-    if (i >= 20 || mas[i].counter == 0) {
-        printf("Element not found in inventory.\n");
+    if (i >= MAX_ITEMS || mas[i].counter == 0) {
+        printf("Товар с именем \"%s\" не найден на складе.\n", name);
         return;
     }
 
-    // Decrement the counter of the removed element
     mas[i].counter--;
-
-    printf("Element %s with type %s has been removed from the inventory.\n", mas[i].name,
-mas[i].type);
+    printf("Товар \"%s\" (тип: %s) удалён со склада. Осталось: %d шт.\n",
+           mas[i].name, mas[i].type, mas[i].counter);
 }
 
-// Function to remove an element by its type
-void remove_by_type(char type[20]) {
+// Удаление элемента по типу
+void remove_by_type(char type[NAME_LEN]) {
     int i;
-    for (i = 0; i < 20 && mas[i].counter > 0; i++) {
+    for (i = 0; i < MAX_ITEMS && mas[i].counter > 0; i++) {
         if (strcmp(mas[i].type, type) == 0) {
             break;
         }
     }
 
-    if (i >= 20 || mas[i].counter == 0) {
-        printf("No elements with type %s in the inventory.\n", type);
+    if (i >= MAX_ITEMS || mas[i].counter == 0) {
+        printf("Товаров с типом \"%s\" нет на складе.\n", type);
         return;
     }
 
-    // Decrement the counter of the removed element
     mas[i].counter--;
-
-    printf("Element with type %s has been removed from the inventory.\n", type);
+    printf("Товар типа \"%s\" удалён со склада. Осталось: %d шт.\n",
+           type, mas[i].counter);
 }
 
-// Function to add an element to the inventory
-void add_element(char name[20], char type[20], double price) {
+// Добавление элемента на склад
+void add_element(char name[NAME_LEN], char type[NAME_LEN], double price) {
     int i;
-    for (i = 0; i < 20 && mas[i].counter > 0; i++) {
-        if (strcmp(mas[i].type, type) == 0) {
+
+    // Проверка: есть ли уже такой товар (по имени и типу)
+    for (i = 0; i < MAX_ITEMS; i++) {
+        if (mas[i].counter > 0 &&
+            strcmp(mas[i].name, name) == 0 &&
+            strcmp(mas[i].type, type) == 0) {
+            mas[i].counter++;
+            printf("Товар \"%s\" (тип: %s) уже есть на складе. "
+                   "Количество увеличено до %d шт.\n",
+                   name, type, mas[i].counter);
+            return;
+        }
+    }
+
+    // Поиск свободной ячейки
+    for (i = 0; i < MAX_ITEMS; i++) {
+        if (mas[i].counter == 0) {
             break;
         }
     }
 
-    if (i >= 20 || mas[i].counter <= mas[i].price) {
-        printf("Inventory is full. Cannot add new element.\n");
+    if (i >= MAX_ITEMS) {
+        printf("Склад заполнен! Невозможно добавить новый товар.\n");
         return;
     }
 
-    // Create a new element and copy its values to the array
-    struct element new_element = {name, type, price};
+    // Заполнение ячейки
+    strncpy(mas[i].name, name, NAME_LEN - 1);
+    mas[i].name[NAME_LEN - 1] = '\0';
+    strncpy(mas[i].type, type, NAME_LEN - 1);
+    mas[i].type[NAME_LEN - 1] = '\0';
+    mas[i].counter = 1;
+    mas[i].price = price;
 
-    int min_counter = 20; // Initialize minimum counter to 20
-    for (i = 0; i < 20 && mas[i].counter > 0; i++) {
-        if (strcmp(mas[i].type, type) == 0 && mas[i].price <= new_element.price) {
-            if (mas[i].counter < min_counter) {
-                min_counter = mas[i].counter;
-            }
-        }
-    }
-
-    // Update the element with the lowest counter and price
-    for (i = 0; i < 20 && mas[i].counter > 0; i++) {
-        if (strcmp(mas[i].type, type) == 0 && mas[i].price <= new_element.price &&
-mas[i].counter == min_counter) {
-            break;
-        }
-    }
-
-    // Update the counter of the updated element
-    mas[i].counter++;
-    printf("Element %s with type %s has been added to the inventory.\n", new_element.name,
-new_element.type);
-
-    // Add the new element's values to the array
-    strcpy(mas[i].name, new_element.name);
-    strcpy(mas[i].type, new_element.type);
-    mas[i].price = new_element.price;
+    printf("Товар \"%s\" (тип: %s, цена: %.2f) добавлен на склад.\n",
+           name, type, price);
 }
 
 int main() {
-    int i;
+    setlocale(LC_ALL, "Russian");
 
-    // Initialize all counters in the inventory to 0
-    for (i = 0; i < 20; i++) {
+    // Инициализация склада
+    for (int i = 0; i < MAX_ITEMS; i++) {
         mas[i].counter = 0;
+        mas[i].name[0] = '\0';
+        mas[i].type[0] = '\0';
+        mas[i].price = 0.0;
     }
 
-    while (1) {
-        printf("Options:\n");
-        printf("1. Add element\n");
-        printf("2. Remove by name\n");
-        printf("3. Remove by type\n");
-        printf("4. Exit\n");
+    printf("Добро пожаловать в программу складского учёта!\n\n");
 
-        int option;
-        scanf("%d", &option);
+    int option;
+    while (1) {
+        print_header();
+        printf("Выберите действие: ");
+
+        if (scanf("%d", &option) != 1) {
+            printf("\nОшибка! Введите число от 1 до 5.\n\n");
+            clear_input();
+            continue;
+        }
+        clear_input();
 
         switch (option) {
-            case 1:
-                char name[20], type[20];
+            case 1: {
+                char name[NAME_LEN], type[NAME_LEN];
                 double price;
-                printf("Enter element name: ");
-                scanf("%s", name);
-                printf("Enter element type: ");
-                scanf("%s", type);
-                printf("Enter element price: ");
-                scanf("%lf", &price);
+
+                printf("\n--- Добавление товара ---\n");
+                printf("Введите название товара: ");
+                fgets(name, NAME_LEN, stdin);
+                name[strcspn(name, "\n")] = '\0';
+
+                printf("Введите тип товара: ");
+                fgets(type, NAME_LEN, stdin);
+                type[strcspn(type, "\n")] = '\0';
+
+                printf("Введите цену товара: ");
+                while (scanf("%lf", &price) != 1) {
+                    printf("Ошибка! Введите число: ");
+                    clear_input();
+                }
+                clear_input();
+
                 add_element(name, type, price);
                 break;
+            }
 
-            case 2:
-                char remove_name[20];
-                printf("Enter element name to remove: ");
-                scanf("%s", remove_name);
+            case 2: {
+                char remove_name[NAME_LEN];
+                printf("\n--- Удаление по имени ---\n");
+                printf("Введите название товара для удаления: ");
+                fgets(remove_name, NAME_LEN, stdin);
+                remove_name[strcspn(remove_name, "\n")] = '\0';
                 remove_by_name(remove_name);
                 break;
+            }
 
-            case 3:
-                char remove_type[20];
-                printf("Enter element type to remove: ");
-                scanf("%s", remove_type);
+            case 3: {
+                char remove_type[NAME_LEN];
+                printf("\n--- Удаление по типу ---\n");
+                printf("Введите тип товара для удаления: ");
+                fgets(remove_type, NAME_LEN, stdin);
+                remove_type[strcspn(remove_type, "\n")] = '\0';
                 remove_by_type(remove_type);
                 break;
+            }
 
             case 4:
+                show_inventory();
+                break;
+
+            case 5:
+                printf("\nСпасибо за работу! До свидания.\n");
                 return 0;
+
+            default:
+                printf("\nНеверный выбор! Введите число от 1 до 5.\n");
         }
+        printf("\n");
     }
 
     return 0;
