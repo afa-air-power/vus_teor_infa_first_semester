@@ -107,6 +107,7 @@ void process_mode1(int src[MAX_N][MAX_M], int dst[MAX_N][MAX_M], int n, int m) {
 //          (все остальные — занулить)
 void process_mode2(int src[MAX_N][MAX_M], int dst[MAX_N][MAX_M], int n, int m) {
     int mx = find_max(src, n, m);
+    print_matrix(src,n,m,"печать");
 
     for (int i = 0; i < n; i++) {
         for (int j = 0; j < m; j++) {
@@ -123,10 +124,9 @@ int main() {
     printf("========================================\n\n");
     printf("Программа находит максимальный элемент матрицы\n");
     printf("и формирует новую матрицу по одному из режимов:\n\n");
-    printf("  Режим 1: оставить только ячейки, чья строка И\n");
+    printf(" оставить только ячейки, чья строка И\n");
     printf("           столбец содержат максимум (пересечение)\n");
-    printf("  Режим 2: оставить только сами максимумы\n");
-    printf("           (все остальные обнуляются)\n\n");
+
 
     int n, m;
     printf("Введите количество строк (1-%d): ", MAX_N);
@@ -163,21 +163,12 @@ int main() {
     printf("\nМаксимальный элемент: %d\n", mx);
     int mode;
     printf("\nВыберите режим обработки:\n");
-    printf("  1 - Пересечение «хороших» строк и столбцов\n");
-    printf("  2 - Только ячейки с максимумом\n");
-    printf("Ваш выбор: ");
-    while (scanf("%d", &mode) != 1 || (mode != 1 && mode != 2)) {
-        printf("Ошибка! Введите 1 или 2: ");
-        clear_input();
-    }
+    printf("  Пересечение «хороших» строк и столбцов\n");
 
-    if (mode == 1) {
-        process_mode1(matrix, result, n, m);
-        print_matrix(result, n, m, "--- Результат (режим 1) ---");
-    } else {
-        process_mode2(matrix, result, n, m);
-        print_matrix(result, n, m, "--- Результат (режим 2) ---");
-    }
+
+    process_mode1(matrix, result, n, m);
+    print_matrix(result, n, m, "--- Результат l ---");
+
 
     printf("\nГотово! Обработка завершена.\n");
     return 0;

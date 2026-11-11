@@ -35,7 +35,17 @@ void inputArrayRandom(int mas[], int len) {
         if (rand() % 13 == 0) mas[i] = 0;
     }
 }
+void sort(int mas[], int len) {
+    for (int i = 0; i < len - 1; i++) {
+        for (int j = 0; j < len - 1 - i; j++) {
+            if (mas[j] * mas[j + 1] > 0) {
+                if (abs(mas[j]) > abs(mas[j + 1]) && mas[j] * mas[j + 1])
+                    swap(&mas[j], &mas[j + 1]);
+            }
+        }
+    }
 
+}
 int main() {
     int len;
     srand(time(NULL));
@@ -67,14 +77,8 @@ int main() {
     }
     printf("\n--- Исходный массив ---\n");
     printArray(mas, len, "Ваш массив:");
-    for (int i = 0; i < len - 1; i++) {
-        for (int j = 0; j < len - 1 - i; j++) {
-            if (mas[j] * mas[j + 1] > 0) {
-                if (abs(mas[j]) > abs(mas[j + 1]) && mas[j] * mas[j + 1])
-                    swap(&mas[j], &mas[j + 1]);
-            }
-        }
-    }
+    sort(mas,len);
+
     printf("\n--- Результат сортировки ---\n");
     printArray(mas, len, "Отсортированный массив:");
     printf("\nГотово! Сортировка выполнена успешно.\n");

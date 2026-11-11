@@ -15,4 +15,11 @@ add_executable(task8 task8.c)
 add_executable(task9 task9.c)
 add_executable(task10 task10.c)
 add_executable(task11 task11.c)
-add_executable(ssuplab3 lab3.c)
+add_executable(ssuplab3 lab3.c
+        )
+add_executable(rk_part2
+        rk_part2.c
+     )
+add_executable(rk_part2_3
+
+        rk_part2_3.c)
