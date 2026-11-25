@@ -29,8 +29,9 @@ void clear_input() {
 
 // Ввод строки с поддержкой пробелов
 void read_line(char *buf, int size) {
-    fgets(buf, size, stdin);
-    buf[strcspn(buf, "\n")] = '\0';
+    if (fgets(buf, size, stdin) != NULL) {
+        buf[strcspn(buf, "\n")] = '\0';
+    }
 }
 
 // Подсчёт занятых ячеек
@@ -59,11 +60,11 @@ void show_inventory() {
 // Удаление по имени
 void remove_by_name(char name[NAME_LEN]) {
     int i;
-    for (i = 0; i < MAX_ITEMS && mas[i].counter > 0; i++) {
-        if (strcmp(mas[i].name, name) == 0) break;
+    for (i = 0; i < MAX_ITEMS; i++) {
+        if (mas[i].counter > 0 && strcmp(mas[i].name, name) == 0) break;
     }
 
-    if (i >= MAX_ITEMS || mas[i].counter == 0) {
+    if (i >= MAX_ITEMS) {
         printf("Товар с именем \"%s\" не найден на складе.\n", name);
         return;
     }
@@ -76,11 +77,11 @@ void remove_by_name(char name[NAME_LEN]) {
 // Удаление по типу
 void remove_by_type(char type[NAME_LEN]) {
     int i;
-    for (i = 0; i < MAX_ITEMS && mas[i].counter > 0; i++) {
-        if (strcmp(mas[i].type, type) == 0) break;
+    for (i = 0; i < MAX_ITEMS; i++) {
+        if (mas[i].counter > 0 && strcmp(mas[i].type, type) == 0) break;
     }
 
-    if (i >= MAX_ITEMS || mas[i].counter == 0) {
+    if (i >= MAX_ITEMS) {
         printf("Товаров с типом \"%s\" нет на складе.\n", type);
         return;
     }
@@ -128,33 +129,96 @@ void add_element(char name[NAME_LEN], char type[NAME_LEN], double price) {
            name, type, price);
 }
 
-// ================== СОХРАНЕНИЕ / ЗАГРУЗКА ==================
+// ================== СОХРАНЕНИЕ / ЗАГРУЗКА (ВАЛИДНЫЙ .PBM) ==================
 
-// Сохранение в бинарный файл
+// Вспомогательная функция: запись буфера байт в виде строк по 8 пикселей (0 и 1)
+void write_bytes_as_pbm_pixels(FILE *file, const void *data, size_t size) {
+    const unsigned char *bytes = (const unsigned char *)data;
+    for (size_t b = 0; b < size; b++) {
+        for (int bit = 7; bit >= 0; bit--) {
+            fprintf(file, "%d%c", (bytes[b] >> bit) & 1, (bit == 0) ? '\n' : ' ');
+        }
+    }
+}
+
+// Вспомогательная функция: чтение пикселей (0 и 1) обратно в буфер байт
+int read_bytes_from_pbm_pixels(FILE *file, void *data, size_t size) {
+    unsigned char *bytes = (unsigned char *)data;
+    for (size_t b = 0; b < size; b++) {
+        unsigned char current_byte = 0;
+        for (int bit = 7; bit >= 0; bit--) {
+            int pixel;
+            if (fscanf(file, "%d", &pixel) != 1 || (pixel != 0 && pixel != 1)) {
+                return 0; // Ошибка чтения или невалидный пиксель
+            }
+            current_byte |= (unsigned char)(pixel << bit);
+        }
+        bytes[b] = current_byte;
+    }
+    return 1;
+}
+
+// Сохранение в валидный чёрно-белый растровый файл inv.pbm (ASCII формат P1)
 void save_to_file() {
-    FILE *file = fopen("inventory.bin", "wb");
+    FILE *file = fopen("inv.pbm", "w");
     if (file == NULL) {
-        printf("Ошибка: не удалось открыть файл для записи.\n");
+        printf("Ошибка: не удалось открыть файл inv.pbm для записи.\n");
         return;
     }
 
     int n = count_items();
-    fwrite(&n, sizeof(int), 1, file);       // записываем количество
+    size_t total_bytes = sizeof(int) + (size_t)n * sizeof(struct element);
+
+    // Заголовок валидного PBM: P1, ширина = 8 пикселей (1 байт), высота = кол-во байт
+    fprintf(file, "P1\n");
+    fprintf(file, "# Warehouse database encoded as 1-bit bitmap\n");
+    fprintf(file, "8 %zu\n", total_bytes);
+
+    // Записываем количество записей и сами записи в виде пикселей
+    write_bytes_as_pbm_pixels(file, &n, sizeof(int));
     for (int i = 0; i < MAX_ITEMS; i++) {
         if (mas[i].counter > 0) {
-            fwrite(&mas[i], sizeof(struct element), 1, file);
+            write_bytes_as_pbm_pixels(file, &mas[i], sizeof(struct element));
         }
     }
 
     fclose(file);
-    printf("Склад сохранён в файл inventory.bin (%d записей).\n", n);
+    printf("Склад сохранён в валидный файл inv.pbm (%d записей, картинка 8x%zu px).\n",
+           n, total_bytes);
 }
 
-// Загрузка из бинарного файла
+// Загрузка из валидного файла inv.pbm
 void load_from_file() {
-    FILE *file = fopen("inventory.bin", "rb");
+    FILE *file = fopen("inv.pbm", "r");
     if (file == NULL) {
-        printf("Ошибка: файл inventory.bin не найден.\n");
+        printf("Ошибка: файл inv.pbm не найден.\n");
+        return;
+    }
+
+    char magic[4];
+    if (fscanf(file, "%2s", magic) != 1 || strcmp(magic, "P1") != 0) {
+        printf("Ошибка: файл inv.pbm не является валидным PBM (ожидался заголовок P1).\n");
+        fclose(file);
+        return;
+    }
+
+    // Пропускаем возможные комментарии (# ...) перед размерами изображения
+    int ch;
+    while ((ch = fgetc(file)) != EOF) {
+        if (ch == ' ' || ch == '\t' || ch == '\r' || ch == '\n') continue;
+        if (ch == '#') {
+            while ((ch = fgetc(file)) != '\n' && ch != EOF);
+        } else {
+            ungetc(ch, file);
+            break;
+        }
+    }
+
+    int width = 0;
+    size_t height = 0;
+    if (fscanf(file, "%d %zu", &width, &height) != 2 || width != 8 || height < sizeof(int)) {
+        printf("Ошибка: некорректные размеры изображения в inv.pbm.\n");
+        fclose(file);
         return;
     }
 
@@ -164,21 +228,30 @@ void load_from_file() {
     }
 
     int n = 0;
-    if (fread(&n, sizeof(int), 1, file) != 1 || n < 0 || n > MAX_ITEMS) {
-        printf("Ошибка: файл повреждён или имеет неверный формат.\n");
+    if (!read_bytes_from_pbm_pixels(file, &n, sizeof(int)) || n < 0 || n > MAX_ITEMS) {
+        printf("Ошибка: повреждены данные о количестве записей в inv.pbm.\n");
+        fclose(file);
+        return;
+    }
+
+    size_t expected_height = sizeof(int) + (size_t)n * sizeof(struct element);
+    if (height != expected_height) {
+        printf("Ошибка: высота изображения (%zu) не совпадает с размером данных (%zu).\n",
+               height, expected_height);
         fclose(file);
         return;
     }
 
     for (int i = 0; i < n; i++) {
-        if (fread(&mas[i], sizeof(struct element), 1, file) != 1) {
-            printf("Ошибка чтения записи #%d.\n", i + 1);
+        if (!read_bytes_from_pbm_pixels(file, &mas[i], sizeof(struct element))) {
+            printf("Ошибка чтения пикселей для записи #%d.\n", i + 1);
+            mas[i].counter = 0;
             break;
         }
     }
 
     fclose(file);
-    printf("Склад загружен из файла inventory.bin (%d записей).\n", n);
+    printf("Склад успешно декодирован из inv.pbm (%d записей).\n", n);
     show_inventory();
 }
 
@@ -232,9 +305,9 @@ void print_menu() {
     printf("  2. Удалить по имени\n");
     printf("  3. Удалить по типу\n");
     printf("  4. Показать содержимое\n");
-    printf("  5. Сохранить в файл (inventory.bin)\n");
-    printf("  6. Загрузить из файла (inventory.bin)\n");
-    printf("  7. Дамп в текстовый файл\n");
+    printf("  5. Сохранить в файл (inv.pbm)\n");
+    printf("  6. Загрузить из файла (inv.pbm)\n");
+    printf("  7. Сохранить текстовый дамп\n");
     printf("  0. Выход\n");
     printf("========================================\n");
 }
@@ -330,6 +403,5 @@ int main() {
                 printf("\nНеверный выбор! Введите число от 0 до 7.\n");
         }
     }
-    
     return 0;
 }

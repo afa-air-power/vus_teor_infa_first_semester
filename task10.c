@@ -12,21 +12,16 @@ typedef struct {
     int  count;
 } WordFreq;
 
-/* ---------- нормализация одного токена ---------- */
 static void clean_word(const char *src, char *dst, size_t dst_size) {
     size_t j = 0;
     for (size_t i = 0; src[i] != '\0' && j + 1 < dst_size; i++) {
         unsigned char c = (unsigned char)src[i];
-        /* ASCII-буква/цифра либо любой байт UTF-8 (кириллица и т.п.) */
         if (isalnum(c) || c >= 0x80)
             dst[j++] = (char)tolower(c);
     }
     dst[j] = '\0';
 }
 
-/* ---------- чтение всего файла в память через fseek/fread ---------- */
-/* Возвращает malloc-буфер, *out_size — размер; NULL при ошибке.
-   Буфер всегда NUL-терминирован (размер + 1). */
 static char *read_entire_file(const char *path, size_t *out_size) {
     FILE *f = fopen(path, "rb");
     if (!f) return NULL;
@@ -48,7 +43,6 @@ static char *read_entire_file(const char *path, size_t *out_size) {
     return buf;
 }
 
-/* ---------- найти слово или добавить; вернуть новый unique_words_count ---------- */
 static int find_or_add(WordFreq *list, int n, const char *word) {
     for (int i = 0; i < n; i++) {
         if (strcmp(list[i].word, word) == 0) {
@@ -65,7 +59,7 @@ static int find_or_add(WordFreq *list, int n, const char *word) {
     return n + 1;
 }
 
-/* ---------- обработка текста: токенизация + подсчёт ---------- */
+
 static int process_text(char *text, WordFreq *freq_list) {
     int unique_words_count = 0;
     char *saveptr = NULL;
@@ -119,10 +113,6 @@ void m(void) {
 
     WordFreq freq_list[MAX_WORDS];
     int unique_words_count = process_text(text, freq_list);
-
-    fprintf(stderr, "Прочитано %zu байт, уникальных слов: %d\n",
-            size, unique_words_count);
-
     write_matches(fout, freq_list, unique_words_count, target_count);
 
     free(text);
