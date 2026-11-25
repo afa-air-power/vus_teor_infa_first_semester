@@ -42,8 +42,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="0af15e10-686f-4508-8c43-bdb843063d2d" name="Changes" comment="init">
-      <change beforePath="$PROJECT_DIR$/task10.c" beforeDir="false" afterPath="$PROJECT_DIR$/task10.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/task11.c" beforeDir="false" afterPath="$PROJECT_DIR$/task11.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -89,61 +88,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0000000000041613" />
-      <entry key="S30" value="1.0012180720260726" />
-      <entry key="S60" value="1.218137863357282" />
-      <entry key="M2" value="4.193888825929285" />
-      <entry key="M5" value="19.794160167038367" />
-      <entry key="M10" value="50.73187923521409" />
-      <entry key="M15" value="85.93226945000184" />
-      <entry key="M30" value="180.45994717264122" />
-      <entry key="H1" value="304.2317220344562" />
-      <entry key="H2" value="424.24027704070846" />
-      <entry key="H4" value="513.5982240131235" />
-      <entry key="D1" value="611.2534863701095" />
-      <entry key="W1" value="630.6765864505508" />
+      <entry key="MS100" value="1.0835469395684774" />
+      <entry key="MS500" value="2.4398463733934737" />
+      <entry key="S2" value="5.326460188684234" />
+      <entry key="S5" value="9.941012355773418" />
+      <entry key="S10" value="16.28199152659954" />
+      <entry key="S30" value="27.698081186106297" />
+      <entry key="S60" value="33.08012995884912" />
+      <entry key="M2" value="38.735243707384186" />
+      <entry key="M5" value="55.54039418073302" />
+      <entry key="M10" value="86.6726694329869" />
+      <entry key="M15" value="121.80786497336092" />
+      <entry key="M30" value="216.43781508447563" />
+      <entry key="H1" value="340.7629938139612" />
+      <entry key="H2" value="461.5411557889789" />
+      <entry key="H4" value="551.5755309684233" />
+      <entry key="D1" value="650.0514892890914" />
+      <entry key="W1" value="669.6468331169166" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="7.729230060891685E-133" />
-      <entry key="S5" value="1.5391070206584366E-53" />
-      <entry key="S10" value="4.831230818368904E-27" />
-      <entry key="S30" value="2.6733644241182963E-9" />
-      <entry key="S60" value="8.2192853890734E-5" />
-      <entry key="M2" value="0.016475860842376695" />
-      <entry key="M5" value="0.5239361735098925" />
-      <entry key="M10" value="2.315619441365584" />
-      <entry key="M15" value="4.389204716682777" />
-      <entry key="M30" value="9.77061762405104" />
-      <entry key="H1" value="16.39526366672913" />
-      <entry key="H2" value="22.365555809546425" />
-      <entry key="H4" value="26.575715940767527" />
-      <entry key="D1" value="30.994288899348813" />
-      <entry key="W1" value="31.85356920205016" />
+      <entry key="S2" value="7.11514559309602E-139" />
+      <entry key="S5" value="5.927722194071879E-56" />
+      <entry key="S10" value="2.9982462444060844E-28" />
+      <entry key="S30" value="1.058428035411286E-9" />
+      <entry key="S60" value="5.171727640151968E-5" />
+      <entry key="M2" value="0.013069197102296998" />
+      <entry key="M5" value="0.4775718293220263" />
+      <entry key="M10" value="2.2107892576926162" />
+      <entry key="M15" value="4.255715720045183" />
+      <entry key="M30" value="9.620893419537556" />
+      <entry key="H1" value="16.269158806929795" />
+      <entry key="H2" value="22.27937697121773" />
+      <entry key="H4" value="26.52446582169356" />
+      <entry key="D1" value="30.98431902765291" />
+      <entry key="W1" value="31.852105246692577" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9012504626108302" />
-      <entry key="MS500" value="0.9794202975869268" />
-      <entry key="S2" value="0.9948148855014217" />
-      <entry key="S5" value="0.9979227189990506" />
-      <entry key="S10" value="0.998960819555679" />
-      <entry key="S30" value="1.0008710673049506" />
-      <entry key="S60" value="1.2179956883312872" />
-      <entry key="M2" value="4.209447841189041" />
-      <entry key="M5" value="20.31170297440676" />
-      <entry key="M10" value="53.03247387675518" />
-      <entry key="M15" value="90.29844596945611" />
-      <entry key="M30" value="190.19493956744006" />
-      <entry key="H1" value="320.59074496722485" />
-      <entry key="H2" value="446.5787240189265" />
-      <entry key="H4" value="540.1571228532034" />
-      <entry key="D1" value="642.2443933463" />
-      <entry key="W1" value="662.5296563250989" />
+      <entry key="MS100" value="1.0185592842210267" />
+      <entry key="MS500" value="2.411377245693089" />
+      <entry key="S2" value="5.310152953885901" />
+      <entry key="S5" value="9.924511447289243" />
+      <entry key="S10" value="16.266306045375956" />
+      <entry key="S30" value="27.688084451462025" />
+      <entry key="S60" value="33.07398639184865" />
+      <entry key="M2" value="38.74420164796304" />
+      <entry key="M5" value="56.010686900985256" />
+      <entry key="M10" value="88.86837085459369" />
+      <entry key="M15" value="126.04075339934828" />
+      <entry key="M30" value="226.02337745683957" />
+      <entry key="H1" value="356.9960642592519" />
+      <entry key="H2" value="483.7934650698425" />
+      <entry key="H4" value="578.0831804312927" />
+      <entry key="D1" value="681.0324221954783" />
+      <entry key="W1" value="701.4984383038083" />
     </decayedShown>
   </component>
   <component name="ProjectApplicationVersion">
@@ -217,7 +216,12 @@
       <recent name="$PROJECT_DIR$/cmake-build-debug" />
     </key>
   </component>
-  <component name="RunManager" selected="CMake Application.task11">
+  <component name="RunManager" selected="CMake Application.task1">
+    <configuration default="true" type="CLionExternalRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true">
+      <method v="2">
+        <option name="CLION.EXTERNAL.BUILD" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="rk_part2" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="c" TARGET_NAME="rk_part2" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="c" RUN_TARGET_NAME="rk_part2">
       <method v="2">
         <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
@@ -295,6 +299,7 @@
       </method>
     </configuration>
     <list>
+      <item itemvalue="C/C++ File.main.c" />
       <item itemvalue="CMake Application.rk_part2_3" />
       <item itemvalue="CMake Application.rk_part2" />
       <item itemvalue="CMake Application.ssuplab3" />
@@ -309,7 +314,6 @@
       <item itemvalue="CMake Application.task7" />
       <item itemvalue="CMake Application.task8" />
       <item itemvalue="CMake Application.task9" />
-      <item itemvalue="C/C++ File.main.c" />
     </list>
     <recent_temporary>
       <list>
@@ -446,16 +450,5 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="init" />
     <option name="LAST_COMMIT_MESSAGE" value="init" />
-  </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" type="com.jetbrains.cidr.execution.debugger.OCBreakpointType">
-          <url>file://$PROJECT_DIR$/ефыл1.c</url>
-          <line>26</line>
-          <option name="timeStamp" value="3" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
   </component>
 </project>
