@@ -43,6 +43,28 @@
   <component name="ChangeListManager">
     <list default="true" id="0af15e10-686f-4508-8c43-bdb843063d2d" name="Changes" comment="init">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Блок-схемы/block_task1.png" beforeDir="false" afterPath="$PROJECT_DIR$/Блок-схемы/block_task1.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Блок-схемы/block_task10.png" beforeDir="false" afterPath="$PROJECT_DIR$/Блок-схемы/block_task10.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Блок-схемы/block_task11.png" beforeDir="false" afterPath="$PROJECT_DIR$/Блок-схемы/block_task11.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Блок-схемы/block_task2.png" beforeDir="false" afterPath="$PROJECT_DIR$/Блок-схемы/block_task2.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Блок-схемы/block_task3.png" beforeDir="false" afterPath="$PROJECT_DIR$/Блок-схемы/block_task3.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Блок-схемы/block_task4.png" beforeDir="false" afterPath="$PROJECT_DIR$/Блок-схемы/block_task4.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Блок-схемы/block_task5.png" beforeDir="false" afterPath="$PROJECT_DIR$/Блок-схемы/block_task5.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Блок-схемы/block_task6.png" beforeDir="false" afterPath="$PROJECT_DIR$/Блок-схемы/block_task6.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Блок-схемы/block_task7.png" beforeDir="false" afterPath="$PROJECT_DIR$/Блок-схемы/block_task7.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Блок-схемы/block_task8.png" beforeDir="false" afterPath="$PROJECT_DIR$/Блок-схемы/block_task8.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Блок-схемы/block_task9.png" beforeDir="false" afterPath="$PROJECT_DIR$/Блок-схемы/block_task9.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Отчет_task1.docx" beforeDir="false" afterPath="$PROJECT_DIR$/Отчет_task1.docx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Отчет_task10.docx" beforeDir="false" afterPath="$PROJECT_DIR$/Отчет_task10.docx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Отчет_task11.docx" beforeDir="false" afterPath="$PROJECT_DIR$/Отчет_task11.docx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Отчет_task2.docx" beforeDir="false" afterPath="$PROJECT_DIR$/Отчет_task2.docx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Отчет_task3.docx" beforeDir="false" afterPath="$PROJECT_DIR$/Отчет_task3.docx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Отчет_task4.docx" beforeDir="false" afterPath="$PROJECT_DIR$/Отчет_task4.docx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Отчет_task5.docx" beforeDir="false" afterPath="$PROJECT_DIR$/Отчет_task5.docx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Отчет_task6.docx" beforeDir="false" afterPath="$PROJECT_DIR$/Отчет_task6.docx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Отчет_task7.docx" beforeDir="false" afterPath="$PROJECT_DIR$/Отчет_task7.docx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Отчет_task8.docx" beforeDir="false" afterPath="$PROJECT_DIR$/Отчет_task8.docx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Отчет_task9.docx" beforeDir="false" afterPath="$PROJECT_DIR$/Отчет_task9.docx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -217,9 +239,9 @@
     </key>
   </component>
   <component name="RunManager" selected="CMake Application.task1">
-    <configuration default="true" type="CLionExternalRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true">
+    <configuration default="true" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true">
       <method v="2">
-        <option name="CLION.EXTERNAL.BUILD" enabled="true" />
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
       </method>
     </configuration>
     <configuration name="rk_part2" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="c" TARGET_NAME="rk_part2" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="c" RUN_TARGET_NAME="rk_part2">
@@ -325,15 +347,15 @@
   "profileIdByStamp": [
     {
       "first": {
-        "##RUN_CONFIGURATION##": "CMake Application.task10",
-        "cmake": null
+        "##RUN_CONFIGURATION##": "CMake Application.task6",
+        "cmake": "CMakeBuildProfile:Debug"
       },
       "second": "3e94f2cb-f50e-41c8-af6e-ffa78011a19b"
     },
     {
       "first": {
-        "##RUN_CONFIGURATION##": "CMake Application.task6",
-        "cmake": "CMakeBuildProfile:Debug"
+        "##RUN_CONFIGURATION##": "CMake Application.task10",
+        "cmake": null
       },
       "second": "3e94f2cb-f50e-41c8-af6e-ffa78011a19b"
     },
@@ -355,6 +377,13 @@
       "first": {
         "##RUN_CONFIGURATION##": "CMake Application.task9",
         "cmake": "CMakeBuildProfile:Debug"
+      },
+      "second": "3e94f2cb-f50e-41c8-af6e-ffa78011a19b"
+    },
+    {
+      "first": {
+        "##RUN_CONFIGURATION##": "CMake Application.task1",
+        "cmake": null
       },
       "second": "3e94f2cb-f50e-41c8-af6e-ffa78011a19b"
     },
@@ -415,7 +444,7 @@
       "second": "3e94f2cb-f50e-41c8-af6e-ffa78011a19b"
     }
   ],
-  "modificationCount": 29
+  "modificationCount": 33
 }]]></component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
