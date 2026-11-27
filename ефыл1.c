@@ -1,6 +1,8 @@
 #include <stdio.h>
-#include <string.h>
-#include <ctype.h>
+#include <math.h>
+
+#define MAX_DIGITS 4
+#define EPS 1e-9
 
 /*
  * Лабораторная работа №1, вариант №25.
@@ -8,61 +10,71 @@
  * действительного числа, имеющего до четырёх значащих цифр.
  */
 
-int is_palindrome(const char *s)
+int extract_fraction_digits(double x, int digits[MAX_DIGITS])
 {
-    int i = 0;
-    int j = (int)strlen(s) - 1;
+    double f = fabs(x) - floor(fabs(x));
+    int count = 0;
 
-    while (i < j)
+    while (f > EPS && count < MAX_DIGITS)
     {
-        if (s[i] != s[j])
-            return 0;
-        i++;
-        j--;
+        f *= 10.0;
+        digits[count] = (int)(f + EPS);
+        f -= digits[count];
+
+        if (f < EPS)
+            f = 0.0;
+
+        count++;
     }
+
+    return count;
+}
+
+int is_palindrome(const int digits[], int count)
+{
+    int i;
+
+    for (i = 0; i < count / 2; i++)
+        if (digits[i] != digits[count - 1 - i])
+            return 0;
 
     return 1;
 }
 
+void print_digits(const int digits[], int count)
+{
+    int i;
+
+    for (i = 0; i < count; i++)
+        printf("%d", digits[i]);
+}
+
 int main(void)
 {
-    char number[64];
-    char fraction[8];
-    char *dot;
-    int count = 0;
-    char *p;
+    double x;
+    int digits[MAX_DIGITS];
+    int count;
 
     printf("Введите действительное число (до 4 цифр в дробной части): ");
-    if (scanf("%63s", number) != 1)
+    if (scanf("%lf", &x) != 1)
     {
         printf("Ошибка ввода числа.\n");
         return 1;
     }
 
-    dot = strchr(number, '.');
-    if (dot == NULL)
-        dot = strchr(number, ',');
-
-    if (dot != NULL)
-    {
-        for (p = dot + 1; *p != '\0' && count < 4; p++)
-        {
-            if (isdigit((unsigned char)*p))
-                fraction[count++] = *p;
-        }
-    }
-
-    fraction[count] = '\0';
+    count = extract_fraction_digits(x, digits);
 
     if (count == 0)
     {
-        printf("Дробная часть отсутствует или не содержит цифр.\n");
+        printf("Дробная часть отсутствует.\n");
         return 0;
     }
 
-    printf("Дробная часть: %s\n", fraction);
+    printf("Дробная часть: 0.");
+    print_digits(digits, count);
+    printf("\n");
 
-    if (is_palindrome(fraction))
+    if (is_palindrome(digits, count))
         printf("Дробная часть является палиндромом.\n");
     else
         printf("Дробная часть не является палиндромом.\n");
