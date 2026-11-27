@@ -18,19 +18,78 @@ int is_word_char(unsigned char c)
     return isalnum(c) || c >= 0x80;
 }
 
+/* Приводит один UTF-8 символ к нижнему регистру и сдвигает указатель. */
+static unsigned int lower_codepoint(const char **p)
+{
+    unsigned char c = (unsigned char)**p;
+    unsigned int cp;
+
+    if (c < 0x80)
+    {
+        (*p)++;
+        if (c >= 'A' && c <= 'Z')
+            return c + ('a' - 'A');
+        return c;
+    }
+
+    if ((c & 0xE0) == 0xC0)
+    {
+        cp = ((unsigned int)(c & 0x1F) << 6) |
+             ((unsigned int)((unsigned char)(*p)[1] & 0x3F));
+        (*p) += 2;
+    }
+    else if ((c & 0xF0) == 0xE0)
+    {
+        cp = ((unsigned int)(c & 0x0F) << 12) |
+             ((unsigned int)((unsigned char)(*p)[1] & 0x3F) << 6) |
+             ((unsigned int)((unsigned char)(*p)[2] & 0x3F));
+        (*p) += 3;
+    }
+    else if ((c & 0xF8) == 0xF0)
+    {
+        cp = ((unsigned int)(c & 0x07) << 18) |
+             ((unsigned int)((unsigned char)(*p)[1] & 0x3F) << 12) |
+             ((unsigned int)((unsigned char)(*p)[2] & 0x3F) << 6) |
+             ((unsigned int)((unsigned char)(*p)[3] & 0x3F));
+        (*p) += 4;
+    }
+    else
+    {
+        (*p)++;
+        return c;
+    }
+
+    /* Кириллица: А-Я и Ё. */
+    if (cp >= 0x0410 && cp <= 0x042F)
+        return cp + 0x20;
+    if (cp == 0x0401)
+        return 0x0451;
+
+    return cp;
+}
+
+static int to_lower_codes(const char *src, unsigned int *codes)
+{
+    int count = 0;
+
+    while (*src != '\0' && count < MAX_WORD)
+        codes[count++] = lower_codepoint(&src);
+
+    return count;
+}
+
 int is_palindrome(const char *word, int len)
 {
-    int i = 0;
-    int j = len - 1;
+    unsigned int codes[MAX_WORD];
+    int count;
+    int i;
 
-    while (i < j)
-    {
-        if (tolower((unsigned char)word[i]) !=
-            tolower((unsigned char)word[j]))
+    (void)len;
+    count = to_lower_codes(word, codes);
+
+    for (i = 0; i < count / 2; i++)
+        if (codes[i] != codes[count - 1 - i])
             return 0;
-        i++;
-        j--;
-    }
 
     return 1;
 }

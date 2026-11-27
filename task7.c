@@ -8,17 +8,17 @@
  * в которых находятся максимальные элементы.
  */
 
-int **create_matrix(int n, int m)
+double **create_matrix(int n, int m)
 {
     int i;
-    int **a = (int **)malloc((size_t)n * sizeof(int *));
+    double **a = (double **)malloc((size_t)n * sizeof(double *));
 
     if (a == NULL)
         return NULL;
 
     for (i = 0; i < n; i++)
     {
-        a[i] = (int *)malloc((size_t)m * sizeof(int));
+        a[i] = (double *)malloc((size_t)m * sizeof(double));
         if (a[i] == NULL)
         {
             while (i > 0)
@@ -31,7 +31,7 @@ int **create_matrix(int n, int m)
     return a;
 }
 
-void free_matrix(int **a, int n)
+void free_matrix(double **a, int n)
 {
     int i;
 
@@ -40,7 +40,7 @@ void free_matrix(int **a, int n)
     free(a);
 }
 
-void input_matrix(int **a, int n, int m)
+void input_matrix(double **a, int n, int m)
 {
     int i, j;
     int choice;
@@ -59,7 +59,7 @@ void input_matrix(int **a, int n, int m)
     {
         for (i = 0; i < n; i++)
             for (j = 0; j < m; j++)
-                a[i][j] = rand() % 21 - 10;
+                a[i][j] = (rand() % 201 - 100) / 10.0;
     }
     else
     {
@@ -68,7 +68,7 @@ void input_matrix(int **a, int n, int m)
             for (j = 0; j < m; j++)
             {
                 printf("  a[%d][%d] = ", i, j);
-                if (scanf("%d", &a[i][j]) != 1)
+                if (scanf("%lf", &a[i][j]) != 1)
                 {
                     printf("Ошибка ввода элемента.\n");
                     exit(1);
@@ -77,7 +77,7 @@ void input_matrix(int **a, int n, int m)
     }
 }
 
-void print_matrix(int **a, int n, int m, const char *title)
+void print_matrix(double **a, int n, int m, const char *title)
 {
     int i, j;
 
@@ -85,15 +85,15 @@ void print_matrix(int **a, int n, int m, const char *title)
     for (i = 0; i < n; i++)
     {
         for (j = 0; j < m; j++)
-            printf("%5d", a[i][j]);
+            printf("%8.2lf", a[i][j]);
         printf("\n");
     }
 }
 
-int find_max(int **a, int n, int m)
+double find_max(double **a, int n, int m)
 {
     int i, j;
-    int max_value = a[0][0];
+    double max_value = a[0][0];
 
     for (i = 0; i < n; i++)
         for (j = 0; j < m; j++)
@@ -103,20 +103,26 @@ int find_max(int **a, int n, int m)
     return max_value;
 }
 
-int **build_result(int **a, int n, int m, int *rows, int *cols)
+double **build_result(double **a, int n, int m, int *rows, int *cols)
 {
     int i, j;
-    int max_value = find_max(a, n, m);
+    double max_value = find_max(a, n, m);
     int *good_rows = (int *)calloc((size_t)n, sizeof(int));
     int *good_cols = (int *)calloc((size_t)m, sizeof(int));
     int *row_index = (int *)malloc((size_t)n * sizeof(int));
     int *col_index = (int *)malloc((size_t)m * sizeof(int));
     int rn = 0, cm = 0;
-    int **result;
+    double **result;
 
     if (good_rows == NULL || good_cols == NULL ||
         row_index == NULL || col_index == NULL)
+    {
+        free(good_rows);
+        free(good_cols);
+        free(row_index);
+        free(col_index);
         return NULL;
+    }
 
     for (i = 0; i < n; i++)
         for (j = 0; j < m; j++)
@@ -156,8 +162,8 @@ int main(void)
 {
     int n, m;
     int rows, cols;
-    int **matrix;
-    int **result;
+    double **matrix;
+    double **result;
 
     srand((unsigned)time(NULL));
 
