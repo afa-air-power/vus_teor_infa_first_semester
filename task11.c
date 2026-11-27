@@ -1,407 +1,367 @@
-//
-// Created by afa on 03.09.2026.
-//
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <locale.h>
 
-#define MAX_ITEMS 20
-#define NAME_LEN 20
+#define MAX_ITEMS 50
+#define STR_LEN 40
 
-// Структура элемента склада
-struct element {
-    char name[NAME_LEN];
-    char type[NAME_LEN];
-    int counter;
-    char vendor[NAME_LEN];
+/*
+ * Лабораторная работа №11, вариант №25.
+ * Бинарный файл для массива структур товаров (вариант №25 работы 9).
+ * Удалить все товары заданного наименования и добавить товар
+ * после товара с минимальным количеством.
+ */
+
+struct item
+{
+    char name[STR_LEN];
+    char type[STR_LEN];
+    char vendor[STR_LEN];
+    int quantity;
     double price;
 };
 
-// Глобальный массив склада
-struct element mas[MAX_ITEMS];
-
-// Очистка буфера ввода
-void clear_input() {
-    int c;
-    while ((c = getchar()) != '\n' && c != EOF);
+void read_line(char *s, int size)
+{
+    if (fgets(s, size, stdin) != NULL)
+        s[strcspn(s, "\n")] = '\0';
 }
 
-// Ввод строки с поддержкой пробелов
-void read_line(char *buf, int size) {
-    if (fgets(buf, size, stdin) != NULL) {
-        buf[strcspn(buf, "\n")] = '\0';
+int read_int(const char *prompt)
+{
+    char line[32];
+    int value;
+
+    printf("%s", prompt);
+    read_line(line, sizeof(line));
+    if (sscanf(line, "%d", &value) != 1)
+    {
+        printf("Ошибка: введено не целое число.\n");
+        exit(1);
+    }
+
+    return value;
+}
+
+double read_double(const char *prompt)
+{
+    char line[32];
+    double value;
+
+    printf("%s", prompt);
+    read_line(line, sizeof(line));
+    if (sscanf(line, "%lf", &value) != 1)
+    {
+        printf("Ошибка: введено не число.\n");
+        exit(1);
+    }
+
+    return value;
+}
+
+void input_item(struct item *p)
+{
+    printf("Наименование: ");
+    read_line(p->name, STR_LEN);
+    printf("Тип: ");
+    read_line(p->type, STR_LEN);
+    printf("Фирма-производитель: ");
+    read_line(p->vendor, STR_LEN);
+    p->quantity = read_int("Количество: ");
+    p->price = read_double("Цена: ");
+}
+
+int utf8_length(const char *s)
+{
+    int len = 0;
+
+    while (*s != '\0')
+    {
+        if (((unsigned char)*s & 0xC0) != 0x80)
+            len++;
+        s++;
+    }
+
+    return len;
+}
+
+void print_padded(const char *s, int width)
+{
+    int len = utf8_length(s);
+
+    printf("%s", s);
+    while (len < width)
+    {
+        printf(" ");
+        len++;
     }
 }
 
-// Подсчёт занятых ячеек
-int count_items() {
+void print_items(const struct item *a, int n)
+{
+    int i;
+
+    printf("\n+----+----------------------+----------------------+----------------------+----------+----------+\n");
+    printf("| №  | Наименование         | Тип                  | Фирма                | Кол-во   | Цена     |\n");
+    printf("+----+----------------------+----------------------+----------------------+----------+----------+\n");
+
+    for (i = 0; i < n; i++)
+    {
+        printf("| %2d | ", i + 1);
+        print_padded(a[i].name, 20);
+        printf(" | ");
+        print_padded(a[i].type, 20);
+        printf(" | ");
+        print_padded(a[i].vendor, 20);
+        printf(" | %8d | %8.2lf |\n", a[i].quantity, a[i].price);
+    }
+
+    printf("+----+----------------------+----------------------+----------------------+----------+----------+\n");
+}
+
+int read_all(FILE *f, struct item *a, int max_items)
+{
     int n = 0;
-    for (int i = 0; i < MAX_ITEMS; i++) {
-        if (mas[i].counter > 0) n++;
-    }
+
+    while (n < max_items && fread(&a[n], sizeof(struct item), 1, f) == 1)
+        n++;
+
     return n;
 }
 
-// Вывод содержимого склада
-void show_inventory() {
-    printf("\n--- Содержимое склада ---\n");
-    int found = 0;
-    for (int i = 0; i < MAX_ITEMS; i++) {
-        if (mas[i].counter > 0) {
-            printf("  %d) %-15s | тип: %-15s | кол-во: %d | цена: %.2f\n",
-                   ++found, mas[i].name, mas[i].type, mas[i].counter, mas[i].price);
-        }
-    }
-    if (found == 0) printf("  Склад пуст.\n");
-    printf("-------------------------\n");
-}
-
-// Удаление по имени
-void remove_by_name(char name[NAME_LEN]) {
-    int i;
-    for (i = 0; i < MAX_ITEMS; i++) {
-        if (mas[i].counter > 0 && strcmp(mas[i].name, name) == 0) break;
-    }
-
-    if (i >= MAX_ITEMS) {
-        printf("Товар с именем \"%s\" не найден на складе.\n", name);
-        return;
-    }
-
-    mas[i].counter--;
-    printf("Товар \"%s\" (тип: %s) удалён. Осталось: %d шт.\n",
-           mas[i].name, mas[i].type, mas[i].counter);
-}
-
-// Удаление по типу
-void remove_by_type(char type[NAME_LEN]) {
-    int i;
-    for (i = 0; i < MAX_ITEMS; i++) {
-        if (mas[i].counter > 0 && strcmp(mas[i].type, type) == 0) break;
-    }
-
-    if (i >= MAX_ITEMS) {
-        printf("Товаров с типом \"%s\" нет на складе.\n", type);
-        return;
-    }
-
-    mas[i].counter--;
-    printf("Товар типа \"%s\" удалён. Осталось: %d шт.\n",
-           type, mas[i].counter);
-}
-
-// Добавление элемента
-void add_element(char name[NAME_LEN], char type[NAME_LEN], double price) {
+int write_all(FILE *f, const struct item *a, int n)
+{
     int i;
 
-    // Если такой товар (имя+тип) уже есть — увеличиваем количество
-    for (i = 0; i < MAX_ITEMS; i++) {
-        if (mas[i].counter > 0 &&
-            strcmp(mas[i].name, name) == 0 &&
-            strcmp(mas[i].type, type) == 0) {
-            mas[i].counter++;
-            printf("Товар \"%s\" (тип: %s) уже есть. Количество увеличено до %d шт.\n",
-                   name, type, mas[i].counter);
-            return;
-        }
-    }
+    for (i = 0; i < n; i++)
+        if (fwrite(&a[i], sizeof(struct item), 1, f) != 1)
+            return 0;
 
-    // Поиск свободной ячейки
-    for (i = 0; i < MAX_ITEMS; i++) {
-        if (mas[i].counter == 0) break;
-    }
-
-    if (i >= MAX_ITEMS) {
-        printf("Склад заполнен! Невозможно добавить новый товар.\n");
-        return;
-    }
-
-    strncpy(mas[i].name, name, NAME_LEN - 1);
-    mas[i].name[NAME_LEN - 1] = '\0';
-    strncpy(mas[i].type, type, NAME_LEN - 1);
-    mas[i].type[NAME_LEN - 1] = '\0';
-    mas[i].counter = 1;
-    mas[i].price = price;
-    mas[i].vendor[0] = '\0';
-
-    printf("Товар \"%s\" (тип: %s, цена: %.2f) добавлен на склад.\n",
-           name, type, price);
-}
-
-// ================== СОХРАНЕНИЕ / ЗАГРУЗКА (ВАЛИДНЫЙ .PBM) ==================
-
-// Вспомогательная функция: запись буфера байт в виде строк по 8 пикселей (0 и 1)
-void write_bytes_as_pbm_pixels(FILE *file, const void *data, size_t size) {
-    const unsigned char *bytes = (const unsigned char *)data;
-    for (size_t b = 0; b < size; b++) {
-        for (int bit = 7; bit >= 0; bit--) {
-            fprintf(file, "%d%c", (bytes[b] >> bit) & 1, (bit == 0) ? '\n' : ' ');
-        }
-    }
-}
-
-// Вспомогательная функция: чтение пикселей (0 и 1) обратно в буфер байт
-int read_bytes_from_pbm_pixels(FILE *file, void *data, size_t size) {
-    unsigned char *bytes = (unsigned char *)data;
-    for (size_t b = 0; b < size; b++) {
-        unsigned char current_byte = 0;
-        for (int bit = 7; bit >= 0; bit--) {
-            int pixel;
-            if (fscanf(file, "%d", &pixel) != 1 || (pixel != 0 && pixel != 1)) {
-                return 0; // Ошибка чтения или невалидный пиксель
-            }
-            current_byte |= (unsigned char)(pixel << bit);
-        }
-        bytes[b] = current_byte;
-    }
     return 1;
 }
 
-// Сохранение в валидный чёрно-белый растровый файл inv.pbm (ASCII формат P1)
-void save_to_file() {
-    FILE *file = fopen("inv.pbm", "w");
-    if (file == NULL) {
-        printf("Ошибка: не удалось открыть файл inv.pbm для записи.\n");
-        return;
+int create_file(const char *filename)
+{
+    FILE *f;
+    struct item a[MAX_ITEMS];
+    int n;
+    int i;
+
+    n = read_int("Введите количество товаров: ");
+    if (n <= 0 || n > MAX_ITEMS)
+    {
+        printf("Ошибка: неверное количество товаров.\n");
+        return 0;
     }
 
-    int n = count_items();
-    size_t total_bytes = sizeof(int) + (size_t)n * sizeof(struct element);
-
-    // Заголовок валидного PBM: P1, ширина = 8 пикселей (1 байт), высота = кол-во байт
-    fprintf(file, "P1\n");
-    fprintf(file, "# Warehouse database encoded as 1-bit bitmap\n");
-    fprintf(file, "8 %zu\n", total_bytes);
-
-    // Записываем количество записей и сами записи в виде пикселей
-    write_bytes_as_pbm_pixels(file, &n, sizeof(int));
-    for (int i = 0; i < MAX_ITEMS; i++) {
-        if (mas[i].counter > 0) {
-            write_bytes_as_pbm_pixels(file, &mas[i], sizeof(struct element));
-        }
+    for (i = 0; i < n; i++)
+    {
+        printf("\nТовар №%d\n", i + 1);
+        input_item(&a[i]);
     }
 
-    fclose(file);
-    printf("Склад сохранён в валидный файл inv.pbm (%d записей, картинка 8x%zu px).\n",
-           n, total_bytes);
+    f = fopen(filename, "wb");
+    if (f == NULL)
+    {
+        printf("Ошибка: не удалось открыть файл %s для записи.\n", filename);
+        return 0;
+    }
+
+    if (!write_all(f, a, n))
+    {
+        printf("Ошибка записи в файл.\n");
+        fclose(f);
+        return 0;
+    }
+
+    fclose(f);
+    printf("Файл %s создан, записей: %d\n", filename, n);
+    return 1;
 }
 
-// Загрузка из валидного файла inv.pbm
-void load_from_file() {
-    FILE *file = fopen("inv.pbm", "r");
-    if (file == NULL) {
-        printf("Ошибка: файл inv.pbm не найден.\n");
+void print_file(const char *filename)
+{
+    FILE *f;
+    struct item a[MAX_ITEMS];
+    int n;
+
+    f = fopen(filename, "rb");
+    if (f == NULL)
+    {
+        printf("Ошибка: не удалось открыть файл %s.\n", filename);
         return;
     }
 
-    char magic[4];
-    if (fscanf(file, "%2s", magic) != 1 || strcmp(magic, "P1") != 0) {
-        printf("Ошибка: файл inv.pbm не является валидным PBM (ожидался заголовок P1).\n");
-        fclose(file);
-        return;
-    }
+    n = read_all(f, a, MAX_ITEMS);
+    fclose(f);
 
-    // Пропускаем возможные комментарии (# ...) перед размерами изображения
-    int ch;
-    while ((ch = fgetc(file)) != EOF) {
-        if (ch == ' ' || ch == '\t' || ch == '\r' || ch == '\n') continue;
-        if (ch == '#') {
-            while ((ch = fgetc(file)) != '\n' && ch != EOF);
-        } else {
-            ungetc(ch, file);
-            break;
-        }
-    }
-
-    int width = 0;
-    size_t height = 0;
-    if (fscanf(file, "%d %zu", &width, &height) != 2 || width != 8 || height < sizeof(int)) {
-        printf("Ошибка: некорректные размеры изображения в inv.pbm.\n");
-        fclose(file);
-        return;
-    }
-
-    // Очищаем склад перед загрузкой
-    for (int i = 0; i < MAX_ITEMS; i++) {
-        mas[i].counter = 0;
-    }
-
-    int n = 0;
-    if (!read_bytes_from_pbm_pixels(file, &n, sizeof(int)) || n < 0 || n > MAX_ITEMS) {
-        printf("Ошибка: повреждены данные о количестве записей в inv.pbm.\n");
-        fclose(file);
-        return;
-    }
-
-    size_t expected_height = sizeof(int) + (size_t)n * sizeof(struct element);
-    if (height != expected_height) {
-        printf("Ошибка: высота изображения (%zu) не совпадает с размером данных (%zu).\n",
-               height, expected_height);
-        fclose(file);
-        return;
-    }
-
-    for (int i = 0; i < n; i++) {
-        if (!read_bytes_from_pbm_pixels(file, &mas[i], sizeof(struct element))) {
-            printf("Ошибка чтения пикселей для записи #%d.\n", i + 1);
-            mas[i].counter = 0;
-            break;
-        }
-    }
-
-    fclose(file);
-    printf("Склад успешно декодирован из inv.pbm (%d записей).\n", n);
-    show_inventory();
+    print_items(a, n);
+    printf("Всего записей: %d\n", n);
 }
 
-// Сохранение в текстовый файл (человекочитаемый дамп)
-void dump_to_file() {
-    char filename[64];
-    printf("Введите имя файла для дампа (например, dump.txt): ");
-    read_line(filename, sizeof(filename));
+int delete_by_name(const char *filename, const char *name)
+{
+    FILE *f;
+    struct item a[MAX_ITEMS];
+    struct item result[MAX_ITEMS];
+    int n;
+    int m = 0;
+    int i;
+    int removed = 0;
 
-    if (filename[0] == '\0') {
-        strcpy(filename, "dump.txt");
+    f = fopen(filename, "rb");
+    if (f == NULL)
+    {
+        printf("Ошибка: не удалось открыть файл %s.\n", filename);
+        return 0;
     }
 
-    FILE *file = fopen(filename, "w");
-    if (file == NULL) {
-        printf("Ошибка: не удалось создать файл \"%s\".\n", filename);
-        return;
+    n = read_all(f, a, MAX_ITEMS);
+    fclose(f);
+
+    for (i = 0; i < n; i++)
+    {
+        if (strcmp(a[i].name, name) == 0)
+            removed++;
+        else
+            result[m++] = a[i];
     }
 
-    fprintf(file, "=== Складской учёт: дамп ===\n");
-    fprintf(file, "%-20s %-20s %-10s %-10s\n", "Название", "Тип", "Кол-во", "Цена");
-    fprintf(file, "----------------------------------------------------------\n");
-
-    int found = 0;
-    for (int i = 0; i < MAX_ITEMS; i++) {
-        if (mas[i].counter > 0) {
-            fprintf(file, "%-20s %-20s %-10d %-10.2f\n",
-                    mas[i].name, mas[i].type, mas[i].counter, mas[i].price);
-            found++;
-        }
+    f = fopen(filename, "wb");
+    if (f == NULL)
+    {
+        printf("Ошибка: не удалось открыть файл для записи.\n");
+        return 0;
     }
 
-    if (found == 0) {
-        fprintf(file, "(склад пуст)\n");
-    }
+    write_all(f, result, m);
+    fclose(f);
 
-    fprintf(file, "----------------------------------------------------------\n");
-    fprintf(file, "Всего позиций: %d\n", found);
-
-    fclose(file);
-    printf("Дамп сохранён в текстовый файл \"%s\" (%d позиций).\n", filename, found);
+    printf("Удалено записей: %d, осталось: %d\n", removed, m);
+    return 1;
 }
 
-// ================== МЕНЮ ==================
+int add_after_min(const char *filename)
+{
+    FILE *f;
+    struct item a[MAX_ITEMS];
+    struct item new_item;
+    int n;
+    int i;
+    int min_index = 0;
 
-void print_menu() {
+    f = fopen(filename, "rb");
+    if (f == NULL)
+    {
+        printf("Ошибка: не удалось открыть файл %s.\n", filename);
+        return 0;
+    }
+
+    n = read_all(f, a, MAX_ITEMS);
+    fclose(f);
+
+    if (n == 0)
+    {
+        printf("Файл пуст, добавлять товар не после чего.\n");
+        return 0;
+    }
+
+    if (n >= MAX_ITEMS)
+    {
+        printf("Ошибка: файл заполнен.\n");
+        return 0;
+    }
+
+    for (i = 1; i < n; i++)
+        if (a[i].quantity < a[min_index].quantity)
+            min_index = i;
+
+    printf("Товар с минимальным количеством: %s (%d шт.), позиция %d\n",
+           a[min_index].name, a[min_index].quantity, min_index + 1);
+
+    printf("\nВведите данные нового товара:\n");
+    input_item(&new_item);
+
+    for (i = n; i > min_index + 1; i--)
+        a[i] = a[i - 1];
+    a[min_index + 1] = new_item;
+
+    f = fopen(filename, "wb");
+    if (f == NULL)
+    {
+        printf("Ошибка: не удалось открыть файл для записи.\n");
+        return 0;
+    }
+
+    write_all(f, a, n + 1);
+    fclose(f);
+
+    printf("Товар добавлен, записей стало: %d\n", n + 1);
+    return 1;
+}
+
+void print_menu(void)
+{
     printf("\n========================================\n");
-    printf("     Складской учёт товаров\n");
+    printf("     Работа с бинарным файлом товаров\n");
     printf("========================================\n");
-    printf("  1. Добавить товар\n");
-    printf("  2. Удалить по имени\n");
-    printf("  3. Удалить по типу\n");
-    printf("  4. Показать содержимое\n");
-    printf("  5. Сохранить в файл (inv.pbm)\n");
-    printf("  6. Загрузить из файла (inv.pbm)\n");
-    printf("  7. Сохранить текстовый дамп\n");
+    printf("  1. Создать файл\n");
+    printf("  2. Просмотреть файл\n");
+    printf("  3. Удалить товары по наименованию\n");
+    printf("  4. Добавить товар после товара с минимальным количеством\n");
+    printf("  5. Задать имя файла\n");
     printf("  0. Выход\n");
     printf("========================================\n");
 }
 
-int main() {
-    setlocale(LC_ALL, "Russian");
+int main(void)
+{
+    char filename[64] = "inv.bin";
+    int choice;
 
-    // Инициализация
-    for (int i = 0; i < MAX_ITEMS; i++) {
-        mas[i].counter = 0;
-        mas[i].name[0] = '\0';
-        mas[i].type[0] = '\0';
-        mas[i].vendor[0] = '\0';
-        mas[i].price = 0.0;
-    }
+    printf("Программа работы с бинарным файлом товаров.\n");
 
-    printf("Добро пожаловать в программу складского учёта!\n");
-
-    int option;
-    while (1) {
+    while (1)
+    {
         print_menu();
-        printf("Выберите действие: ");
+        printf("Текущий файл: %s\n", filename);
+        choice = read_int("Выберите действие: ");
 
-        if (scanf("%d", &option) != 1) {
-            printf("\nОшибка! Введите число.\n");
-            clear_input();
-            continue;
-        }
-        clear_input();
-
-        switch (option) {
-            case 1: {
-                char name[NAME_LEN], type[NAME_LEN];
-                double price;
-
-                printf("\n--- Добавление товара ---\n");
-                printf("Название: ");
-                read_line(name, NAME_LEN);
-
-                printf("Тип: ");
-                read_line(type, NAME_LEN);
-
-                printf("Цена: ");
-                while (scanf("%lf", &price) != 1) {
-                    printf("Ошибка! Введите число: ");
-                    clear_input();
-                }
-                clear_input();
-
-                add_element(name, type, price);
+        switch (choice)
+        {
+            case 1:
+                create_file(filename);
                 break;
-            }
 
-            case 2: {
-                char name[NAME_LEN];
-                printf("\n--- Удаление по имени ---\n");
-                printf("Название: ");
-                read_line(name, NAME_LEN);
-                remove_by_name(name);
+            case 2:
+                print_file(filename);
                 break;
-            }
 
-            case 3: {
-                char type[NAME_LEN];
-                printf("\n--- Удаление по типу ---\n");
-                printf("Тип: ");
-                read_line(type, NAME_LEN);
-                remove_by_type(type);
+            case 3:
+            {
+                char name[STR_LEN];
+
+                printf("Введите наименование для удаления: ");
+                read_line(name, STR_LEN);
+                delete_by_name(filename, name);
                 break;
             }
 
             case 4:
-                show_inventory();
+                add_after_min(filename);
                 break;
 
             case 5:
-                save_to_file();
-                break;
-
-            case 6:
-                load_from_file();
-                break;
-
-            case 7:
-                dump_to_file();
+                printf("Введите имя файла: ");
+                read_line(filename, sizeof(filename));
                 break;
 
             case 0:
-                printf("\nСпасибо за работу! До свидания.\n");
+                printf("Работа завершена.\n");
                 return 0;
 
             default:
-                printf("\nНеверный выбор! Введите число от 0 до 7.\n");
+                printf("Ошибка: неверный пункт меню.\n");
         }
     }
-    return 0;
 }

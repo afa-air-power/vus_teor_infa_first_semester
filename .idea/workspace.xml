@@ -43,6 +43,17 @@
   <component name="ChangeListManager">
     <list default="true" id="0af15e10-686f-4508-8c43-bdb843063d2d" name="Changes" comment="init">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/CMakeLists.txt" beforeDir="false" afterPath="$PROJECT_DIR$/CMakeLists.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task10.c" beforeDir="false" afterPath="$PROJECT_DIR$/task10.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task11.c" beforeDir="false" afterPath="$PROJECT_DIR$/task11.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task2.c" beforeDir="false" afterPath="$PROJECT_DIR$/task2.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task3.c" beforeDir="false" afterPath="$PROJECT_DIR$/task3.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task4.c" beforeDir="false" afterPath="$PROJECT_DIR$/task4.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task5.c" beforeDir="false" afterPath="$PROJECT_DIR$/task5.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task6.c" beforeDir="false" afterPath="$PROJECT_DIR$/task6.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task7.c" beforeDir="false" afterPath="$PROJECT_DIR$/task7.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task8.c" beforeDir="false" afterPath="$PROJECT_DIR$/task8.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/task9.c" beforeDir="false" afterPath="$PROJECT_DIR$/task9.c" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Блок-схемы/block_task1.png" beforeDir="false" afterPath="$PROJECT_DIR$/Блок-схемы/block_task1.png" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Блок-схемы/block_task10.png" beforeDir="false" afterPath="$PROJECT_DIR$/Блок-схемы/block_task10.png" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Блок-схемы/block_task11.png" beforeDir="false" afterPath="$PROJECT_DIR$/Блок-схемы/block_task11.png" afterDir="false" />
@@ -65,6 +76,7 @@
       <change beforePath="$PROJECT_DIR$/Отчет_task7.docx" beforeDir="false" afterPath="$PROJECT_DIR$/Отчет_task7.docx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Отчет_task8.docx" beforeDir="false" afterPath="$PROJECT_DIR$/Отчет_task8.docx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Отчет_task9.docx" beforeDir="false" afterPath="$PROJECT_DIR$/Отчет_task9.docx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ефыл1.c" beforeDir="false" afterPath="$PROJECT_DIR$/ефыл1.c" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -101,6 +113,9 @@
     &quot;accountId&quot;: &quot;7dce7944-ec76-4618-88cf-3e542b86b01e&quot;
   }
 }</component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="mock:///dummy.cpp" root0="SKIP_HIGHLIGHTING" />
+  </component>
   <component name="MacroExpansionManager">
     <option name="directoryName" value="iNQA86Oq" />
   </component>
@@ -110,61 +125,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0835469395684774" />
-      <entry key="MS500" value="2.4398463733934737" />
-      <entry key="S2" value="5.326460188684234" />
-      <entry key="S5" value="9.941012355773418" />
-      <entry key="S10" value="16.28199152659954" />
-      <entry key="S30" value="27.698081186106297" />
-      <entry key="S60" value="33.08012995884912" />
-      <entry key="M2" value="38.735243707384186" />
-      <entry key="M5" value="55.54039418073302" />
-      <entry key="M10" value="86.6726694329869" />
-      <entry key="M15" value="121.80786497336092" />
-      <entry key="M30" value="216.43781508447563" />
-      <entry key="H1" value="340.7629938139612" />
-      <entry key="H2" value="461.5411557889789" />
-      <entry key="H4" value="551.5755309684233" />
-      <entry key="D1" value="650.0514892890914" />
-      <entry key="W1" value="669.6468331169166" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0000456888318523" />
+      <entry key="S5" value="1.076857258246715" />
+      <entry key="S10" value="1.9725953173867665" />
+      <entry key="S30" value="6.833654051402622" />
+      <entry key="S60" value="10.48907968799004" />
+      <entry key="M2" value="13.423519193367055" />
+      <entry key="M5" value="21.24155099200206" />
+      <entry key="M10" value="46.49579117951076" />
+      <entry key="M15" value="78.26253703020727" />
+      <entry key="M30" value="174.22276666316972" />
+      <entry key="H1" value="314.09382887161786" />
+      <entry key="H2" value="458.4910175923225" />
+      <entry key="H4" value="570.0966554631177" />
+      <entry key="D1" value="695.3729599991732" />
+      <entry key="W1" value="720.6613076260041" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="7.11514559309602E-139" />
-      <entry key="S5" value="5.927722194071879E-56" />
-      <entry key="S10" value="2.9982462444060844E-28" />
-      <entry key="S30" value="1.058428035411286E-9" />
-      <entry key="S60" value="5.171727640151968E-5" />
-      <entry key="M2" value="0.013069197102296998" />
-      <entry key="M5" value="0.4775718293220263" />
-      <entry key="M10" value="2.2107892576926162" />
-      <entry key="M15" value="4.255715720045183" />
-      <entry key="M30" value="9.620893419537556" />
-      <entry key="H1" value="16.269158806929795" />
-      <entry key="H2" value="22.27937697121773" />
-      <entry key="H4" value="26.52446582169356" />
-      <entry key="D1" value="30.98431902765291" />
-      <entry key="W1" value="31.852105246692577" />
+      <entry key="MS500" value="4.922968607344193E-90" />
+      <entry key="S2" value="4.710388918280675E-23" />
+      <entry key="S5" value="1.1727966226364576E-9" />
+      <entry key="S10" value="3.424611835867616E-5" />
+      <entry key="S30" value="0.03247409955655587" />
+      <entry key="S60" value="0.18020571458809415" />
+      <entry key="M2" value="0.42451762035597423" />
+      <entry key="M5" value="0.7381413914335513" />
+      <entry key="M10" value="1.3808038405347722" />
+      <entry key="M15" value="2.551444435318463" />
+      <entry key="M30" value="6.952136341279651" />
+      <entry key="H1" value="13.827964778911342" />
+      <entry key="H2" value="20.790849905311017" />
+      <entry key="H4" value="26.001110053179282" />
+      <entry key="D1" value="31.68064534945445" />
+      <entry key="W1" value="32.8073259635967" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.0185592842210267" />
-      <entry key="MS500" value="2.411377245693089" />
-      <entry key="S2" value="5.310152953885901" />
-      <entry key="S5" value="9.924511447289243" />
-      <entry key="S10" value="16.266306045375956" />
-      <entry key="S30" value="27.688084451462025" />
-      <entry key="S60" value="33.07398639184865" />
-      <entry key="M2" value="38.74420164796304" />
-      <entry key="M5" value="56.010686900985256" />
-      <entry key="M10" value="88.86837085459369" />
-      <entry key="M15" value="126.04075339934828" />
-      <entry key="M30" value="226.02337745683957" />
-      <entry key="H1" value="356.9960642592519" />
-      <entry key="H2" value="483.7934650698425" />
-      <entry key="H4" value="578.0831804312927" />
-      <entry key="D1" value="681.0324221954783" />
-      <entry key="W1" value="701.4984383038083" />
+      <entry key="MS100" value="0.9330329915368074" />
+      <entry key="MS500" value="0.9862327044933592" />
+      <entry key="S2" value="0.9965849974253583" />
+      <entry key="S5" value="1.0746121905560708" />
+      <entry key="S10" value="1.9661927513666249" />
+      <entry key="S30" value="6.852873086638" />
+      <entry key="S60" value="10.655021458692971" />
+      <entry key="M2" value="13.836006555680466" />
+      <entry key="M5" value="21.972225346054703" />
+      <entry key="M10" value="47.86877107403755" />
+      <entry key="M15" value="80.80211707497445" />
+      <entry key="M30" value="181.15123527294466" />
+      <entry key="H1" value="327.8924355781998" />
+      <entry key="H2" value="479.2573751852476" />
+      <entry key="H4" value="596.0816922910249" />
+      <entry key="D1" value="727.0502155262354" />
+      <entry key="W1" value="753.4681289690216" />
     </decayedShown>
   </component>
   <component name="ProjectApplicationVersion">
@@ -178,6 +193,21 @@
   &quot;fromUser&quot;: false
 }</component>
   <component name="ProjectId" id="3IlITSIZijP34fc5ZWJwSAgaPsP" />
+  <component name="ProjectSessionTemplates">
+    <option name="panelTemplate">
+      <template>
+        <option name="modeId" value="Agent" />
+        <option name="model">
+          <model>
+            <option name="modelType" value="builtin_id" />
+            <option name="modelValue" value="auto" />
+          </model>
+        </option>
+        <option name="targetType" value="BACKGROUND" />
+        <option name="worktreeMode" value="WORKSPACE" />
+      </template>
+    </option>
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -191,7 +221,7 @@
     &quot;CMake Application.rk_part2.executor&quot;: &quot;Run&quot;,
     &quot;CMake Application.rk_part2_3.executor&quot;: &quot;Run&quot;,
     &quot;CMake Application.ssuplab3.executor&quot;: &quot;Debug&quot;,
-    &quot;CMake Application.task1.executor&quot;: &quot;Run&quot;,
+    &quot;CMake Application.task1.executor&quot;: &quot;Debug&quot;,
     &quot;CMake Application.task10.executor&quot;: &quot;Run&quot;,
     &quot;CMake Application.task11.executor&quot;: &quot;Run&quot;,
     &quot;CMake Application.task2.executor&quot;: &quot;Run&quot;,
@@ -239,11 +269,6 @@
     </key>
   </component>
   <component name="RunManager" selected="CMake Application.task1">
-    <configuration default="true" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true">
-      <method v="2">
-        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
-      </method>
-    </configuration>
     <configuration name="rk_part2" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="c" TARGET_NAME="rk_part2" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="c" RUN_TARGET_NAME="rk_part2">
       <method v="2">
         <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
@@ -321,7 +346,6 @@
       </method>
     </configuration>
     <list>
-      <item itemvalue="C/C++ File.main.c" />
       <item itemvalue="CMake Application.rk_part2_3" />
       <item itemvalue="CMake Application.rk_part2" />
       <item itemvalue="CMake Application.ssuplab3" />
@@ -336,6 +360,7 @@
       <item itemvalue="CMake Application.task7" />
       <item itemvalue="CMake Application.task8" />
       <item itemvalue="CMake Application.task9" />
+      <item itemvalue="C/C++ File.main.c" />
     </list>
     <recent_temporary>
       <list>
@@ -343,109 +368,109 @@
       </list>
     </recent_temporary>
   </component>
-  <component name="SelectedDebugProfileService"><![CDATA[{
-  "profileIdByStamp": [
+  <component name="SelectedDebugProfileService">{
+  &quot;profileIdByStamp&quot;: [
     {
-      "first": {
-        "##RUN_CONFIGURATION##": "CMake Application.task6",
-        "cmake": "CMakeBuildProfile:Debug"
+      &quot;first&quot;: {
+        &quot;##RUN_CONFIGURATION##&quot;: &quot;CMake Application.task6&quot;,
+        &quot;cmake&quot;: &quot;CMakeBuildProfile:Debug&quot;
       },
-      "second": "3e94f2cb-f50e-41c8-af6e-ffa78011a19b"
+      &quot;second&quot;: &quot;3e94f2cb-f50e-41c8-af6e-ffa78011a19b&quot;
     },
     {
-      "first": {
-        "##RUN_CONFIGURATION##": "CMake Application.task10",
-        "cmake": null
+      &quot;first&quot;: {
+        &quot;##RUN_CONFIGURATION##&quot;: &quot;CMake Application.task10&quot;,
+        &quot;cmake&quot;: null
       },
-      "second": "3e94f2cb-f50e-41c8-af6e-ffa78011a19b"
+      &quot;second&quot;: &quot;3e94f2cb-f50e-41c8-af6e-ffa78011a19b&quot;
     },
     {
-      "first": {
-        "##RUN_CONFIGURATION##": "CMake Application.task7",
-        "cmake": "CMakeBuildProfile:Debug"
+      &quot;first&quot;: {
+        &quot;##RUN_CONFIGURATION##&quot;: &quot;CMake Application.task7&quot;,
+        &quot;cmake&quot;: &quot;CMakeBuildProfile:Debug&quot;
       },
-      "second": "3e94f2cb-f50e-41c8-af6e-ffa78011a19b"
+      &quot;second&quot;: &quot;3e94f2cb-f50e-41c8-af6e-ffa78011a19b&quot;
     },
     {
-      "first": {
-        "##RUN_CONFIGURATION##": "CMake Application.task8",
-        "cmake": "CMakeBuildProfile:Debug"
+      &quot;first&quot;: {
+        &quot;##RUN_CONFIGURATION##&quot;: &quot;CMake Application.task8&quot;,
+        &quot;cmake&quot;: &quot;CMakeBuildProfile:Debug&quot;
       },
-      "second": "3e94f2cb-f50e-41c8-af6e-ffa78011a19b"
+      &quot;second&quot;: &quot;3e94f2cb-f50e-41c8-af6e-ffa78011a19b&quot;
     },
     {
-      "first": {
-        "##RUN_CONFIGURATION##": "CMake Application.task9",
-        "cmake": "CMakeBuildProfile:Debug"
+      &quot;first&quot;: {
+        &quot;##RUN_CONFIGURATION##&quot;: &quot;CMake Application.task9&quot;,
+        &quot;cmake&quot;: &quot;CMakeBuildProfile:Debug&quot;
       },
-      "second": "3e94f2cb-f50e-41c8-af6e-ffa78011a19b"
+      &quot;second&quot;: &quot;3e94f2cb-f50e-41c8-af6e-ffa78011a19b&quot;
     },
     {
-      "first": {
-        "##RUN_CONFIGURATION##": "CMake Application.task1",
-        "cmake": null
+      &quot;first&quot;: {
+        &quot;##RUN_CONFIGURATION##&quot;: &quot;CMake Application.task1&quot;,
+        &quot;cmake&quot;: null
       },
-      "second": "3e94f2cb-f50e-41c8-af6e-ffa78011a19b"
+      &quot;second&quot;: &quot;3e94f2cb-f50e-41c8-af6e-ffa78011a19b&quot;
     },
     {
-      "first": {
-        "##RUN_CONFIGURATION##": "CMake Application.rk_part2_3",
-        "cmake": "CMakeBuildProfile:Debug"
+      &quot;first&quot;: {
+        &quot;##RUN_CONFIGURATION##&quot;: &quot;CMake Application.rk_part2_3&quot;,
+        &quot;cmake&quot;: &quot;CMakeBuildProfile:Debug&quot;
       },
-      "second": "3e94f2cb-f50e-41c8-af6e-ffa78011a19b"
+      &quot;second&quot;: &quot;3e94f2cb-f50e-41c8-af6e-ffa78011a19b&quot;
     },
     {
-      "first": {
-        "##RUN_CONFIGURATION##": "CMake Application.task11",
-        "cmake": null
+      &quot;first&quot;: {
+        &quot;##RUN_CONFIGURATION##&quot;: &quot;CMake Application.task11&quot;,
+        &quot;cmake&quot;: null
       },
-      "second": "3e94f2cb-f50e-41c8-af6e-ffa78011a19b"
+      &quot;second&quot;: &quot;3e94f2cb-f50e-41c8-af6e-ffa78011a19b&quot;
     },
     {
-      "first": {
-        "##RUN_CONFIGURATION##": "CMake Application.rk_part2",
-        "cmake": null
+      &quot;first&quot;: {
+        &quot;##RUN_CONFIGURATION##&quot;: &quot;CMake Application.rk_part2&quot;,
+        &quot;cmake&quot;: null
       },
-      "second": "3e94f2cb-f50e-41c8-af6e-ffa78011a19b"
+      &quot;second&quot;: &quot;3e94f2cb-f50e-41c8-af6e-ffa78011a19b&quot;
     },
     {
-      "first": {
-        "##RUN_CONFIGURATION##": "CMake Application.task1",
-        "cmake": "CMakeBuildProfile:Debug"
+      &quot;first&quot;: {
+        &quot;##RUN_CONFIGURATION##&quot;: &quot;CMake Application.task1&quot;,
+        &quot;cmake&quot;: &quot;CMakeBuildProfile:Debug&quot;
       },
-      "second": "3e94f2cb-f50e-41c8-af6e-ffa78011a19b"
+      &quot;second&quot;: &quot;3e94f2cb-f50e-41c8-af6e-ffa78011a19b&quot;
     },
     {
-      "first": {
-        "##RUN_CONFIGURATION##": "CMake Application.task5",
-        "cmake": "CMakeBuildProfile:Debug"
+      &quot;first&quot;: {
+        &quot;##RUN_CONFIGURATION##&quot;: &quot;CMake Application.task5&quot;,
+        &quot;cmake&quot;: &quot;CMakeBuildProfile:Debug&quot;
       },
-      "second": "3e94f2cb-f50e-41c8-af6e-ffa78011a19b"
+      &quot;second&quot;: &quot;3e94f2cb-f50e-41c8-af6e-ffa78011a19b&quot;
     },
     {
-      "first": {
-        "##RUN_CONFIGURATION##": "CMake Application.task11",
-        "cmake": "CMakeBuildProfile:Debug"
+      &quot;first&quot;: {
+        &quot;##RUN_CONFIGURATION##&quot;: &quot;CMake Application.task11&quot;,
+        &quot;cmake&quot;: &quot;CMakeBuildProfile:Debug&quot;
       },
-      "second": "3e94f2cb-f50e-41c8-af6e-ffa78011a19b"
+      &quot;second&quot;: &quot;3e94f2cb-f50e-41c8-af6e-ffa78011a19b&quot;
     },
     {
-      "first": {
-        "##RUN_CONFIGURATION##": "CMake Application.task10",
-        "cmake": "CMakeBuildProfile:Debug"
+      &quot;first&quot;: {
+        &quot;##RUN_CONFIGURATION##&quot;: &quot;CMake Application.task10&quot;,
+        &quot;cmake&quot;: &quot;CMakeBuildProfile:Debug&quot;
       },
-      "second": "3e94f2cb-f50e-41c8-af6e-ffa78011a19b"
+      &quot;second&quot;: &quot;3e94f2cb-f50e-41c8-af6e-ffa78011a19b&quot;
     },
     {
-      "first": {
-        "##RUN_CONFIGURATION##": "CMake Application.rk_part2",
-        "cmake": "CMakeBuildProfile:Debug"
+      &quot;first&quot;: {
+        &quot;##RUN_CONFIGURATION##&quot;: &quot;CMake Application.rk_part2&quot;,
+        &quot;cmake&quot;: &quot;CMakeBuildProfile:Debug&quot;
       },
-      "second": "3e94f2cb-f50e-41c8-af6e-ffa78011a19b"
+      &quot;second&quot;: &quot;3e94f2cb-f50e-41c8-af6e-ffa78011a19b&quot;
     }
   ],
-  "modificationCount": 33
-}]]></component>
+  &quot;modificationCount&quot;: 33
+}</component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
       <changelist id="0af15e10-686f-4508-8c43-bdb843063d2d" name="Changes" comment="" />

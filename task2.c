@@ -1,44 +1,108 @@
 #include <stdio.h>
 #include <math.h>
-//
-// Created by afa on 03.09.2026.
-//
+
+/*
+ * Лабораторная работа №2, вариант №25.
+ * Табулирование периодической функции, заданной графиком.
+ * Период функции равен 6.
+ */
+
 double func(double x)
 {
+    double r = fmod(x, 6.0);
 
-    if (x >= 4 || x < 0) x-=((int) x/4)*4;
-    if (x < 0) x+=4;
-    if (x < 2)
-        return sqrt(1-((x - 1) * (x - 1)));
+    if (r < 0.0)
+        r += 6.0;
 
-    if (x < 3)
-    {
-        return sqrt(1-((x - 3) * (x - 3)));
-    }
-    return x - 3;
+    if (r < 2.0)
+        return sqrt(1.0 - (r - 1.0) * (r - 1.0));
+    if (r < 3.0)
+        return sqrt(1.0 - (r - 3.0) * (r - 3.0));
+    if (r < 4.0)
+        return 4.0 - r;
+
+    return sqrt(1.0 - (r - 5.0) * (r - 5.0));
 }
 
-int main()
+int main(void)
 {
     double a, b, n;
-    printf("Введите начало полудиапозона, конец полудиапазона, чило контрольных точек");
-    scanf("%lf%lf%lf", &a, &b, &n);
-    double min = func(a),minx=a, max = func(a),maxx=a;
-    printf("index \t\t x\t\t y\t\\tt min\t minx \t\t max\t maxx\n");
-    for (int i = 0; i < n; i++)
+    double min_value, max_value;
+    int i;
+
+    printf("Введите начало отрезка a: ");
+    if (scanf("%lf", &a) != 1)
     {
-        double res = func(a + (b - a) / n * i);
-        if (res < min)
-        {
-            min = res;
-            minx = a + (b - a) / n * i;
-        }
-        if (res > max)
-        {
-            max = res;
-            maxx = a + (b - a) / n * i;
-        }
-        printf("%d \t %lf \t%lf \t%lf \t%lf \t%lf \t%lf\n", i, a + (b - a) / n * i, res, min, minx, max,maxx);
+        printf("Ошибка: неверно введено a.\n");
+        return 1;
     }
+
+    printf("Введите конец отрезка b: ");
+    if (scanf("%lf", &b) != 1)
+    {
+        printf("Ошибка: неверно введено b.\n");
+        return 1;
+    }
+
+    printf("Введите число точек табулирования n (n > 100): ");
+    if (scanf("%lf", &n) != 1 || n <= 100.0)
+    {
+        printf("Ошибка: число точек должно быть больше 100.\n");
+        return 1;
+    }
+
+    if (a > b)
+    {
+        double t = a;
+        a = b;
+        b = t;
+    }
+
+    min_value = func(a);
+    max_value = func(a);
+
+    for (i = 1; i < (int)n; i++)
+    {
+        double x = a + (b - a) * i / n;
+        double y = func(x);
+
+        if (y < min_value)
+            min_value = y;
+        if (y > max_value)
+            max_value = y;
+    }
+
+    printf("\n");
+    printf("Таблица значений функции на полуинтервале [%.3lf; %.3lf)\n", a, b);
+    printf("Минимум: %.6lf, максимум: %.6lf\n\n", min_value, max_value);
+
+    for (i = 0; i < (int)n; i++)
+    {
+        double x = a + (b - a) * i / n;
+        double y = func(x);
+
+        if (i % 30 == 0)
+        {
+            printf("Страница %d\n", i / 30 + 1);
+            printf("+------+------------+------------+------------+\n");
+            printf("|  №   |     x      |    f(x)    |  min/max   |\n");
+            printf("+------+------------+------------+------------+\n");
+        }
+
+        printf("| %4d | %10.5lf | %10.5lf | ", i + 1, x, y);
+
+        if (fabs(y - min_value) < 1e-9)
+            printf("%10.5lf |\n", min_value);
+        else if (fabs(y - max_value) < 1e-9)
+            printf("%10.5lf |\n", max_value);
+        else
+            printf("           |\n");
+
+        if (i % 30 == 29 || i == (int)n - 1)
+        {
+            printf("+------+------------+------------+------------+\n\n");
+        }
+    }
+
     return 0;
 }

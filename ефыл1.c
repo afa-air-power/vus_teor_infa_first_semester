@@ -1,42 +1,71 @@
 #include <stdio.h>
-#include <stdlib.h>
-//
-// Created by afa on 03.09.2026.
-//
-int is_polindrom(int a)
+#include <string.h>
+#include <ctype.h>
+
+/*
+ * Лабораторная работа №1, вариант №25.
+ * Определить, является ли палиндромом дробная часть
+ * действительного числа, имеющего до четырёх значащих цифр.
+ */
+
+int is_palindrome(const char *s)
 {
-   if (a>999)
-   {
-       return a%10==(a/1000) && (a/10)%10==(a/100)%10;
-   }
-    if (a>99)
+    int i = 0;
+    int j = (int)strlen(s) - 1;
+
+    while (i < j)
     {
-        return a%10==(a/100)%10;
+        if (s[i] != s[j])
+            return 0;
+        i++;
+        j--;
     }
-    if (a>9)
+
+    return 1;
+}
+
+int main(void)
+{
+    char number[64];
+    char fraction[8];
+    char *dot;
+    int count = 0;
+    char *p;
+
+    printf("Введите действительное число (до 4 цифр в дробной части): ");
+    if (scanf("%63s", number) != 1)
     {
+        printf("Ошибка ввода числа.\n");
         return 1;
     }
-}
-int main()
-{
-    float a;
-    scanf("%f", &a);
-    a = a - (int)a;
-    int t = 0;
-    while (a!=0)
+
+    dot = strchr(number, '.');
+    if (dot == NULL)
+        dot = strchr(number, ',');
+
+    if (dot != NULL)
     {
-        a *= 10;
-        t += (int)a;
-        a -= (int)a;
+        for (p = dot + 1; *p != '\0' && count < 4; p++)
+        {
+            if (isdigit((unsigned char)*p))
+                fraction[count++] = *p;
+        }
     }
-    if (is_polindrom(t))
+
+    fraction[count] = '\0';
+
+    if (count == 0)
     {
-        printf("It is a palindrome.\n");
+        printf("Дробная часть отсутствует или не содержит цифр.\n");
+        return 0;
     }
+
+    printf("Дробная часть: %s\n", fraction);
+
+    if (is_palindrome(fraction))
+        printf("Дробная часть является палиндромом.\n");
     else
-    {
-        printf("It is not a palindrome.\n");
-    }
+        printf("Дробная часть не является палиндромом.\n");
+
     return 0;
 }

@@ -1,125 +1,184 @@
 #include <stdio.h>
-#include <string.h>
 #include <stdlib.h>
+#include <string.h>
 #include <ctype.h>
-#include <locale.h>
 
-#define MAX_WORDS     200
-#define MAX_WORD_LEN  100
+#define MAX_LINE 1024
+#define MAX_WORDS 128
+#define MAX_WORD 64
 
-typedef struct {
-    char word[MAX_WORD_LEN];
-    int  count;
-} WordFreq;
+/*
+ * Лабораторная работа №10, вариант №25.
+ * Скопировать из файла F1 в файл F2 все строки, в которых есть
+ * слова, повторяющиеся заданное число раз. В конец каждой строки
+ * дописать количество символов в слове максимальной длины.
+ */
 
-static void clean_word(const char *src, char *dst, size_t dst_size) {
-    size_t j = 0;
-    for (size_t i = 0; src[i] != '\0' && j + 1 < dst_size; i++) {
-        unsigned char c = (unsigned char)src[i];
-        if (isalnum(c) || c >= 0x80)
-            dst[j++] = (char)tolower(c);
+int is_word_char(unsigned char c)
+{
+    return isalnum(c) || c >= 0x80;
+}
+
+int utf8_length(const char *s)
+{
+    int len = 0;
+
+    while (*s != '\0')
+    {
+        if (((unsigned char)*s & 0xC0) != 0x80)
+            len++;
+        s++;
     }
-    dst[j] = '\0';
+
+    return len;
 }
 
-static char *read_entire_file(const char *path, size_t *out_size) {
-    FILE *f = fopen(path, "rb");
-    if (!f) return NULL;
+void to_lower_copy(const char *src, char *dst, int size)
+{
+    int i = 0;
 
-    if (fseek(f, 0, SEEK_END) != 0) { fclose(f); return NULL; }
-    long sz = ftell(f);
-    if (sz < 0) { fclose(f); return NULL; }
-    rewind(f);                       /* = fseek(f, 0, SEEK_SET) */
+    while (src[i] != '\0' && i < size - 1)
+    {
+        dst[i] = (char)tolower((unsigned char)src[i]);
+        i++;
+    }
 
-    char *buf = malloc((size_t)sz + 1);
-    if (!buf) { fclose(f); return NULL; }
-
-    size_t got = fread(buf, 1, (size_t)sz, f);
-    fclose(f);
-
-    if (got != (size_t)sz) { free(buf); return NULL; }
-    buf[sz] = '\0';
-    *out_size = (size_t)sz;
-    return buf;
+    dst[i] = '\0';
 }
 
-static int find_or_add(WordFreq *list, int n, const char *word) {
-    for (int i = 0; i < n; i++) {
-        if (strcmp(list[i].word, word) == 0) {
-            list[i].count++;
-            return n;
+int split_words(const char *line, char words[][MAX_WORD], int max_words)
+{
+    int count = 0;
+    int i = 0;
+
+    while (line[i] != '\0' && count < max_words)
+    {
+        int start;
+        int len;
+
+        while (line[i] != '\0' && !is_word_char((unsigned char)line[i]))
+            i++;
+
+        start = i;
+
+        while (line[i] != '\0' && is_word_char((unsigned char)line[i]))
+            i++;
+
+        len = i - start;
+        if (len == 0)
+            break;
+        if (len >= MAX_WORD)
+            len = MAX_WORD - 1;
+
+        strncpy(words[count], line + start, (size_t)len);
+        words[count][len] = '\0';
+        count++;
+    }
+
+    return count;
+}
+
+int has_repeated_word(char words[][MAX_WORD], int count, int target)
+{
+    int i, j;
+
+    for (i = 0; i < count; i++)
+    {
+        int same = 0;
+
+        for (j = 0; j < count; j++)
+        {
+            char left[MAX_WORD];
+            char right[MAX_WORD];
+
+            to_lower_copy(words[i], left, MAX_WORD);
+            to_lower_copy(words[j], right, MAX_WORD);
+
+            if (strcmp(left, right) == 0)
+                same++;
+        }
+
+        if (same == target)
+            return 1;
+    }
+
+    return 0;
+}
+
+int max_word_length(char words[][MAX_WORD], int count)
+{
+    int i;
+    int max_len = 0;
+
+    for (i = 0; i < count; i++)
+    {
+        int len = utf8_length(words[i]);
+
+        if (len > max_len)
+            max_len = len;
+    }
+
+    return max_len;
+}
+
+int main(void)
+{
+    char line[MAX_LINE];
+    char words[MAX_WORDS][MAX_WORD];
+    FILE *fin;
+    FILE *fout;
+    int target;
+    int lines_in = 0;
+    int lines_out = 0;
+
+    printf("Введите число повторений слова в строке: ");
+    if (scanf("%d", &target) != 1 || target < 1 || target > MAX_WORDS)
+    {
+        printf("Ошибка: неверное число повторений.\n");
+        return 1;
+    }
+
+    fin = fopen("task10f1.txt", "r");
+    if (fin == NULL)
+    {
+        printf("Ошибка: не удалось открыть task10f1.txt.\n");
+        return 1;
+    }
+
+    fout = fopen("task10f2.txt", "w");
+    if (fout == NULL)
+    {
+        printf("Ошибка: не удалось открыть task10f2.txt.\n");
+        fclose(fin);
+        return 1;
+    }
+
+    while (fgets(line, sizeof(line), fin) != NULL)
+    {
+        int count;
+        int len;
+
+        lines_in++;
+        line[strcspn(line, "\r\n")] = '\0';
+
+        count = split_words(line, words, MAX_WORDS);
+        if (count == 0)
+            continue;
+
+        if (has_repeated_word(words, count, target))
+        {
+            len = max_word_length(words, count);
+            fprintf(fout, "%s %d\n", line, len);
+            lines_out++;
         }
     }
-    if (n >= MAX_WORDS) {
-        fprintf(stderr, "Переполнение freq_list (MAX_WORDS=%d)\n", MAX_WORDS);
-        return n;
-    }
-    snprintf(list[n].word, MAX_WORD_LEN, "%s", word);
-    list[n].count = 1;
-    return n + 1;
-}
 
-
-static int process_text(char *text, WordFreq *freq_list) {
-    int unique_words_count = 0;
-    char *saveptr = NULL;
-
-    for (char *token = strtok_r(text, " \t\n\r", &saveptr);
-         token != NULL;
-         token = strtok_r(NULL, " \t\n\r", &saveptr)) {
-
-        char clean[MAX_WORD_LEN];
-        clean_word(token, clean, sizeof clean);
-        if (clean[0] == '\0') continue;
-
-        unique_words_count = find_or_add(freq_list, unique_words_count, clean);
-    }
-    return unique_words_count;
-}
-
-/* ---------- вывод совпадений ---------- */
-static void write_matches(FILE *fout, const WordFreq *freq_list,
-                          int n, int target_count) {
-    for (int i = 0; i < n; i++) {
-        if (freq_list[i].count == target_count)
-            fprintf(fout, "%s\n", freq_list[i].word);
-    }
-}
-
-/* ---------- оркестратор ---------- */
-void m(void) {
-    setlocale(LC_ALL, "");
-
-    int target_count;
-    printf("сколько раз должны повторяться слова в строке?\n");
-    if (scanf("%d", &target_count) != 1 || target_count <= 0) {
-        fprintf(stderr, "Некорректный ввод\n");
-        exit(EXIT_FAILURE);
-    }
-
-    size_t size = 0;
-    char *text = read_entire_file("task10f1.txt", &size);
-    if (!text) {
-        perror("task10f1.txt");
-        exit(EXIT_FAILURE);
-    }
-
-    FILE *fout = fopen("task10f2.txt", "w");
-    if (!fout) {
-        perror("task10f2.txt");
-        free(text);
-        exit(EXIT_FAILURE);
-    }
-
-    WordFreq freq_list[MAX_WORDS];
-    int unique_words_count = process_text(text, freq_list);
-    write_matches(fout, freq_list, unique_words_count, target_count);
-
-    free(text);
+    fclose(fin);
     fclose(fout);
-}
 
-int main(void) {
-    m();
+    printf("Обработано строк: %d\n", lines_in);
+    printf("Скопировано строк: %d\n", lines_out);
+    printf("Результат записан в task10f2.txt.\n");
+
     return 0;
 }
